@@ -1,0 +1,58 @@
+{
+  "_readme": "Single source of truth for product names, prices, links and terms. Edit a value here, then run: node tools/sync.mjs  (it rewrites every page). Verified against the live listings on 26 November 2026.",
+
+  "site": {
+    "name": "Built Not Born",
+    "url": "https://www.builtnotborn.uk",
+    "email": "admin@builtnotborn.uk",
+    "instagram": "https://www.instagram.com/forge.builtnotborn",
+    "founder": "Joe Hilton"
+  },
+
+  "forgeApp": {
+    "name": "FORGE: AI Journal for Men",
+    "shortName": "FORGE",
+    "subtitle": "Spot patterns. Build habits.",
+    "device": "iPhone",
+    "requires": "iOS 15.1 or later",
+    "ageRating": "18+",
+    "storeUrl": "https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073",
+    "qrUrl": "https://apps.apple.com/app/id6762512073",
+    "downloadPrice": "Free to download",
+    "freeAllowance": "First reflection free",
+    "trial": "7-day free trial",
+    "subscription": "£7.99 a month",
+    "subscriptionValue": "7.99",
+    "currency": "GBP",
+    "termsLine": "Free to download. Your first reflection is free. Eligible new subscribers then get a 7-day free trial, then £7.99 a month unless cancelled.",
+    "termsShort": "First reflection free. 7-day free trial for eligible new subscribers, then £7.99 a month."
+  },
+
+  "forgeJournal": {
+    "name": "FORGE: A 90-Day Journal",
+    "shortName": "FORGE Journal",
+    "price": "£14.99",
+    "priceValue": "14.99",
+    "currency": "GBP",
+    "amazonUrl": "https://amzn.eu/d/0j9cRIJA",
+    "format": "Paperback",
+    "pages": "307",
+    "size": "6 x 9 in (15.8 x 23.5 cm)",
+    "isbn": "979-8245315652",
+    "published": "January 2026"
+  },
+
+  "upp": {
+    "name": "Upp: NFC Alarm Clock",
+    "shortName": "Upp",
+    "subtitle": "Up and out. Scan to stop.",
+    "device": "iPhone",
+    "requires": "iOS 26 or later",
+    "storeUrl": "https://apps.apple.com/app/id6833498249",
+    "qrUrl": "https://apps.apple.com/app/id6833498249",
+    "price": "£0.99",
+    "priceValue": "0.99",
+    "currency": "GBP",
+    "priceLine": "£0.99, one-time purchase"
+  }
+}
