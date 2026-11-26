@@ -1,211 +1,384 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FORGE · Built Not Born: The Journal &amp; AI Coaching App for Men</title>
-<meta name="description" content="Built Not Born makes FORGE: a 90-day paper journal and an AI journal &amp; coaching app for men. Two products share one philosophy: write, reflect, rebuild. Join early access before the app launches on iOS." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Built Not Born · FORGE AI Journal App and 90-Day Journal for Men</title>
+<meta name="description" content="Built Not Born makes FORGE: an AI journal app for men on iPhone and a 90-day guided paper journal. Tools for self-reflection, mental wellbeing and personal growth." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="theme-color" content="#0A0A0B" />
 <link rel="canonical" href="https://www.builtnotborn.uk/" />
 <meta property="og:site_name" content="Built Not Born" />
-<meta property="og:title" content="FORGE · Built Not Born: The Journal &amp; AI Coaching App for Men" />
-<meta property="og:description" content="Two products. One philosophy. A 90-day paper journal and an AI coaching app for men, each complete on its own and stronger if you bridge them." />
+<meta property="og:title" content="Built Not Born · The man you want to become is built, not born" />
+<meta property="og:description" content="FORGE: an AI journal app for men and a 90-day paper journal. Tools for self-reflection, mental wellbeing and personal growth." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.builtnotborn.uk/" />
-<!-- TODO: real 1200x630 PNG exports still to be supplied for assets/img/og/ -->
 <meta property="og:image" content="https://www.builtnotborn.uk/assets/img/og/og-home.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The FORGE anvil, dark stone laced with molten gold" />
+<meta property="og:image:alt" content="Built Not Born. The FORGE journal and the FORGE app side by side." />
 <meta property="og:locale" content="en_GB" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="FORGE · Built Not Born" />
-<meta name="twitter:description" content="Steel is forged with fire. So are you. A paper journal and an AI coach for men, two products with one philosophy." />
-<meta name="twitter:image" content="https://www.builtnotborn.uk/assets/img/og/og-home.png" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://www.builtnotborn.uk/#org","name":"Built Not Born","url":"https://www.builtnotborn.uk/","logo":"https://www.builtnotborn.uk/assets/img/anvil-hero.svg","slogan":"Steel is forged with fire. So are you.","sameAs":["https://www.instagram.com/forge.builtnotborn"],"founder":{"@type":"Person","name":"Joe Hilton"}},
-{"@type":"WebSite","@id":"https://www.builtnotborn.uk/#site","url":"https://www.builtnotborn.uk/","name":"Built Not Born","publisher":{"@id":"https://www.builtnotborn.uk/#org"}}
-]}
+<script>try{if(!sessionStorage.getItem('bnbIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<!-- head:shared -->
+<meta name="theme-color" content="#0A0A0B" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126" />
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__bnbReady)document.documentElement.classList.add('reveal-all')},2500);</script>
+<!-- /head:shared -->
+<script type="application/ld+json" data-ld="home">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.builtnotborn.uk/#org","name":"Built Not Born","url":"https://www.builtnotborn.uk/","logo":"https://www.builtnotborn.uk/assets/img/brand/logo-512.png","description":"Built Not Born makes tools for self-reflection, mental wellbeing and personal growth, including the FORGE app and the FORGE journal.","email":"admin@builtnotborn.uk","sameAs":["https://www.instagram.com/forge.builtnotborn"],"founder":{"@type":"Person","name":"Joe Hilton"}},{"@type":"WebSite","@id":"https://www.builtnotborn.uk/#site","url":"https://www.builtnotborn.uk/","name":"Built Not Born","inLanguage":"en-GB","publisher":{"@id":"https://www.builtnotborn.uk/#org"}}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/site.css" />
 </head>
-<body>
-
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-
-<!-- DESCENT RAIL -->
-<aside id="rail" aria-hidden="true">
-  <a class="stop" href="#hero">The Forge</a>
-  <div class="track"><i id="rail-fill"></i></div>
-  <a class="stop" href="#bnb">The Creed</a>
-  <a class="stop" href="#content">The Work</a>
-</aside>
-
-<nav class="site-nav" id="nav">
-  <a href="index.html" class="brand"><span class="spark"></span><span class="brand-full">Built Not Born</span><span class="brand-abbr">BNB</span></a>
-  <div class="nav-right">
-    <div class="nav-links">
-      <a href="app.html">The App</a>
-      <a href="journal.html">The Journal</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="community.html">Community</a>
+<body data-page="home" data-cta="forge">
+<!-- nav -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="/" aria-current="page" class="brand" aria-label="Built Not Born, home"><span class="spark" aria-hidden="true"></span><span class="brand-text">Built Not Born</span></a>
+    <ul class="nav-links">
+      <li><a href="/app.html">FORGE App</a></li>
+      <li><a href="/journal.html">FORGE Journal</a></li>
+      <li><a href="/business.html">For Business</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="nav">Download FORGE</a>
+      <button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </button>
     </div>
-    <a href="community.html#waitlist" class="nav-cta" data-app-cta>Join Early Access</a>
-    <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
+  </nav>
+  <div id="mobile-menu" class="mobile-menu">
+    <ul class="mm-primary">
+      <li><a href="/app.html">FORGE App</a></li>
+      <li><a href="/journal.html">FORGE Journal</a></li>
+      <li><a href="/business.html">For Business</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+    </ul>
+    <ul class="mm-secondary">
+      <li><a href="/science.html">Our Science</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/community.html">Community</a></li>
+      <li><a href="/about.html#contact">Contact</a></li>
+      <li><a href="/app.html#support">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+    </ul>
+    <a class="store-badge" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="menu"><img src="/assets/img/badges/app-store-badge-black.svg" width="144" height="48" alt="Download FORGE on the App Store" /></a>
   </div>
-</nav>
-<div id="mobile-menu">
-  <a href="index.html">Home</a>
-  <a href="app.html">The App</a>
-  <a href="journal.html">The Journal</a>
-  <a href="tools.html">Tools</a>
-  <a href="about.html">About</a>
-  <a href="community.html">Community</a>
-</div>
+</header>
+<!-- /nav -->
 
-<!-- HERO — an environment, not an object: heat below the frame,
-     embers at two depths, light moving over the letterforms -->
-<section id="hero">
-  <div class="forge-glow" aria-hidden="true"><div class="ff-core"></div><div class="ff-flare"></div></div>
-  <div class="ghost" aria-hidden="true"><span>Built</span><span>Not</span><span>Born</span></div>
-  <canvas class="embers-far" aria-hidden="true"></canvas>
-  <div class="haze" aria-hidden="true"></div>
-  <div class="hero-flash" aria-hidden="true"></div>
-  <div id="strike-hint" aria-hidden="true"><span class="ring"></span><span>Strike the forge</span></div>
+<main id="main">
 
-  <div class="centre">
-    <p class="eyebrow"><i></i>Fire · Pressure · Transformation<i></i></p>
-    <h1>
-      <span class="line"><span>Forge the man</span></span>
-      <span class="line"><span>you want to</span></span>
-      <span class="line"><span><em>become.</em></span></span>
-    </h1>
-    <p class="sub">Two ways to do the work. The FORGE Journal gives you 90 days of structure on paper. The FORGE App is an ongoing daily check-in with an AI coach that responds to what you actually wrote. Each works on its own. Use both if you want to.</p>
-    <div class="actions">
-      <a href="community.html#waitlist" class="btn-hero magnetic" data-app-cta>Join Early Access</a>
-      <p class="alt-line">or explore <a href="app.html">the app</a> &nbsp;·&nbsp; <a href="journal.html">the journal</a></p>
-    </div>
-  </div>
+  <!-- A. HERO: the BUILT NOT BORN slam, then the headline, both routes and the App Store -->
+  <section class="hero" id="top" data-hero>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-mark" aria-hidden="true"><span>Built</span><span>Not</span><span>Born</span></div>
+    <canvas class="hero-embers" aria-hidden="true"></canvas>
+    <div class="hero-flash" aria-hidden="true"></div>
+    <p class="strike-hint" aria-hidden="true">Strike the forge</p>
 
-  <div class="scroll-hint">Scroll to forge<b></b></div>
-
-  <canvas class="embers-near" aria-hidden="true"></canvas>
-</section>
-
-<!-- ZONE 2: THE CREED — kept exactly -->
-<section id="bnb">
-  <div class="pin" id="bnb-pin">
-    <canvas id="bnb-sparks"></canvas>
-    <canvas id="bnb-burst"></canvas>
-    <div class="creed">
-      <div class="words" aria-label="Built not born">
-        <span class="w" data-w="0">Built</span>
-        <span class="w accent" data-w="1">Not</span>
-        <span class="w" data-w="2">Born</span>
+    <div class="hero-inner">
+      <h1 class="display-xl">The man you want to become is <em>built, not born.</em></h1>
+      <p class="lead">Tools for self-reflection, mental wellbeing and personal growth.</p>
+      <div class="hero-actions">
+        <a class="btn btn--gold" href="/app.html">Discover FORGE</a>
+        <a class="btn btn--line" href="/journal.html">Explore the Journal</a>
       </div>
-      <div class="creed-rule"></div>
-      <p class="creed-line">The man you want to be is <strong>built, not born.</strong></p>
+      <div class="hero-store">
+        <a class="store-badge" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="hero"><img src="/assets/img/badges/app-store-badge-black.svg" width="144" height="48" alt="Download FORGE on the App Store" /></a>
+        <p class="store-note">Free to download for iPhone. First reflection free.</p>
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- ZONE 3: THE WORK -->
-<div id="content">
-
-  <section class="section reveal" id="manifesto">
-    <p class="tagline-line heat">Steel is forged with fire.<br><strong>So are you.</strong></p>
-    <p class="big heat">Fire. Pressure. Transformation.<br>You get to choose what shapes you.<br>FORGE is where that choice gets made, <strong>one honest day at a time.</strong></p>
+    <div class="hero-foot">
+      <ul class="hero-products">
+        <li><a href="/app.html"><img class="app-icon" src="/assets/img/app/forge-icon-128.webp" width="128" height="128" alt="" /><span><b>FORGE App</b>AI journal for iPhone</span></a></li>
+        <li><a href="/journal.html"><img class="thumb-book" src="/assets/img/journal/cover-120.webp" width="120" height="180" alt="" /><span><b>FORGE Journal</b>90 days on paper</span></a></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="section reveal prose-center" id="why">
-    <h2>You know the man you want to be. <em>The hard part is having a way to get there.</em></h2>
-    <p class="lead">Writing makes you slow down long enough to look at the day properly. FORGE adds something paper cannot: an answer. The app reads what you wrote, responds to it, then draws on that record as it grows. The journal gives you the same daily discipline on paper. Pick the one you will actually use.</p>
-    <p class="pull">Write. Reflect. Rebuild.</p>
-  </section>
-
-  <section class="section reveal center" id="products">
-    <p class="eyebrow">Two Ways In</p>
-    <h2>Two products.<br><em>One philosophy.</em></h2>
-    <p class="lead">Neither needs the other. The journal gives you 90 days of structure on paper. The app is built for ongoing use. Start where you'll actually show up.</p>
-    <div class="duo-grid">
-      <div class="card">
-        <p class="eyebrow">The Journal</p>
-        <h3>Pen on paper</h3>
-        <p>A 90-day accountability journal. Daily check-ins, weekly reviews and monthly milestones make up the whole system, with no screen required. Write, reflect, repeat. Complete on its own.</p>
-        <p class="price">£14.99 on Amazon</p>
-        <p class="card-cta"><a href="journal.html" class="btn-ghost magnetic">Explore the Journal</a></p>
-      </div>
-      <div class="card">
-        <p class="eyebrow">The App</p>
-        <h3>An AI coach in your pocket</h3>
-        <p>Write your check-in. FORGE reads it, answers it, then builds on your record as it grows. Guided breathwork, generated meditation and visualisation are included. Complete on its own.</p>
-        <p class="price">Pre-launch on iOS · Free to try at launch</p>
-        <p class="card-cta"><a href="app.html" class="btn-ghost magnetic">Explore the App</a></p>
+  <!-- B. PRODUCT REVEAL -->
+  <section class="band band--bone" id="products">
+    <div class="wrap">
+      <header class="chapter-head center reveal">
+        <p class="label">FORGE</p>
+        <h2 class="h2">Two ways to build yourself.</h2>
+      </header>
+      <div class="duo-grid">
+        <article class="duo-item duo-item--journal reveal">
+          <a class="duo-media" href="/journal.html" tabindex="-1" aria-hidden="true">
+            <span class="book"><img src="/assets/img/journal/cover-480.webp" srcset="/assets/img/journal/cover-480.webp 480w, /assets/img/journal/cover-900.webp 900w" sizes="(min-width: 860px) 248px, 34vw" width="480" height="721" alt="" loading="lazy" decoding="async" /></span>
+          </a>
+          <div class="duo-text">
+            <h3 class="h3">FORGE Journal</h3>
+            <p class="body">90 days of structure, reflection and accountability. Pen on paper.</p>
+            <p class="price"><strong data-fact="forgeJournal.price">£14.99</strong> on Amazon</p>
+            <a class="link-arrow" href="/journal.html">Explore the Journal</a>
+          </div>
+        </article>
+        <article class="duo-item duo-item--app reveal" style="--d:.1s">
+          <a class="duo-media" href="/app.html" tabindex="-1" aria-hidden="true">
+            <img class="device" src="/assets/img/app/home-450.webp" srcset="/assets/img/app/home-450.webp 450w, /assets/img/app/home-900.webp 900w" sizes="(min-width: 860px) 192px, 30vw" width="450" height="928" alt="" loading="lazy" decoding="async" />
+          </a>
+          <div class="duo-text">
+            <h3 class="h3">FORGE App</h3>
+            <p class="body">Your daily journal, with personalised AI reflections that help you understand your thoughts, habits and progress.</p>
+            <p class="price" data-fact="forgeApp.termsShort">First reflection free. 7-day free trial for eligible new subscribers, then £7.99 a month.</p>
+            <a class="link-arrow" href="/app.html">Explore the App</a>
+            <a class="store-badge" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="products"><img src="/assets/img/badges/app-store-badge-black.svg" width="144" height="48" alt="Download FORGE on the App Store" loading="lazy" /></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section reveal center" id="bridge">
-    <p class="eyebrow">If You Want Both</p>
-    <h2>The bridge is <em>optional.</em><br>The philosophy isn't.</h2>
-    <p class="lead">Some men want pen and paper. Some want the coach. Some choose to bridge the two: write by hand in the journal, scan the page, then get AI coaching from your own handwriting. That's the best of both worlds, not the "correct" way to use FORGE.</p>
-    <div class="flow arrows">
-      <div class="step"><div class="n">i</div><h3>Write by hand</h3><p>Your daily check-in goes into the FORGE Journal. Pen on paper, the oldest tool for self-mastery.</p></div>
-      <div class="step"><div class="n">ii</div><h3>Scan the page</h3><p>Open the app and scan what you wrote. FORGE reads your handwriting: your wins, your pressure, your patterns.</p></div>
-      <div class="step"><div class="n">iii</div><h3>Get coached back</h3><p>Your coach answers from your own words. The ritual of paper, with something reading it back that notices what repeats.</p></div>
+  <!-- C. THE FORGE EXPERIENCE: pre-written examples, no visitor text collected -->
+  <section class="band band--void" id="experience">
+    <div class="wrap center">
+      <header class="chapter-head center reveal">
+        <p class="label">Try it</p>
+        <h2 class="h2">Don't just record your day. <em>Understand it.</em></h2>
+        <p class="lead">Choose a check-in. See the kind of reflection FORGE writes back.</p>
+      </header>
+      <div class="demo reveal" data-demo>
+        <div class="demo-chips" role="group" aria-label="Example check-ins">
+          <button class="chip" type="button" data-example="work" aria-pressed="true">Work pressure</button>
+          <button class="chip" type="button" data-example="overwhelmed" aria-pressed="false">Feeling overwhelmed</button>
+          <button class="chip" type="button" data-example="motivation" aria-pressed="false">Lack of motivation</button>
+          <button class="chip" type="button" data-example="habits" aria-pressed="false">Inconsistent habits</button>
+          <button class="chip" type="button" data-example="win" aria-pressed="false">A positive win</button>
+          <button class="chip" type="button" data-example="direction" aria-pressed="false">Unsure of direction</button>
+        </div>
+        <div class="demo-stage">
+          <div class="sheet">
+            <p class="sheet-head"><span>Check-in</span><span data-demo-tag>Work pressure</span></p>
+            <p class="ink" data-demo-ink>Deadline moved up again. I said yes before I'd thought about it. Worked through lunch, snapped at Sam on the way home.</p>
+          </div>
+          <p class="demo-link" aria-hidden="true">FORGE reads it</p>
+          <div class="reflection">
+            <p class="reflection-head">FORGE reflection</p>
+            <div class="reflection-body" data-demo-out aria-live="polite">
+              <p>You said yes before you had counted the cost. The deadline did not wear you down today. A promise made in four seconds did.</p>
+              <p>You can carry a heavy week. What you cannot do is carry it on no lunch with nothing left for the people at home.</p>
+              <p>Next time, buy yourself one sentence: let me check and come back to you. The pressure can wait an hour.</p>
+            </div>
+            <p class="reflection-note">Illustrative reflection. Personalised to your own words in the app.</p>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <button class="text-btn" type="button" data-demo-replay>Replay</button>
+          <button class="text-btn" type="button" data-demo-next>Choose another</button>
+        </div>
+      </div>
     </div>
-    <p class="lead" style="margin-top:3rem">However you write, you enter the same reflection system.</p>
   </section>
 
-  <section class="section reveal center" id="community-section">
-    <p class="eyebrow">Coming Soon</p>
-    <h2>The community <em>starts here.</em></h2>
-    <p class="lead" style="margin-top:1.5rem">One email when it matters. First access to the app, new tools before they launch, writing worth your time. No gurus. No noise.</p>
-    <form class="waitlist-form" novalidate>
-      <input type="hidden" name="access_key" value="cc92d468-ca63-4c28-8e18-401920ae83b7" />
-      <input type="hidden" name="from_name" value="Built Not Born" />
-      <input type="hidden" name="subject" value="Built Not Born waitlist signup" />
-      <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" required />
-      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true" />
-      <button class="btn-primary magnetic" type="submit">Join</button>
-    </form>
-    <p class="form-msg" role="status" aria-live="polite"></p>
-    <p class="form-success" role="status">You're in. Watch your inbox. There will be no noise, just the work.</p>
-    <p class="form-micro">No spam. No BS. Unsubscribe anytime.</p>
+  <!-- D. THE CONNECTION: the scanning animation as three steps -->
+  <section class="band band--paper" id="connection">
+    <div class="wrap">
+      <header class="chapter-head reveal">
+        <p class="label">Paper and app</p>
+        <h2 class="h2">Two independent products. One connected experience.</h2>
+        <p class="lead">Write in the journal. Photograph the page with the app. FORGE reads your handwriting and reflects on it. Neither product needs the other.</p>
+      </header>
+      <div class="bridge reveal" data-bridge>
+        <div class="bridge-step">
+          <p class="label">Write by hand</p>
+          <div class="bridge-visual">
+            <div class="sheet">
+              <p class="sheet-head"><span>Day 14</span></p>
+              <p class="ink" data-bridge-ink>Slept badly again. Skipped the gym. Big pitch tomorrow. Can't switch off.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bridge-step">
+          <p class="label">Capture the page</p>
+          <div class="bridge-visual" data-bridge-scan>
+            <div class="sheet" aria-hidden="true">
+              <p class="sheet-head"><span>Day 14</span></p>
+              <p class="ink" data-bridge-copy>Slept badly again. Skipped the gym. Big pitch tomorrow. Can't switch off.</p>
+            </div>
+            <span class="viewfinder" aria-hidden="true"></span>
+            <span class="scanline" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="bridge-step">
+          <p class="label">Explore the reflection</p>
+          <div class="bridge-visual">
+            <div class="reflection">
+              <p class="reflection-head">FORGE reflection</p>
+              <div class="reflection-body" data-bridge-out>
+                <p>Bad sleep, then the gym was the first thing to go. The pitch is not the problem. The late scroll is. Phone out of the room tonight.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bridge-foot">
+        <button class="text-btn" type="button" data-bridge-replay>Replay</button>
+      </div>
+      <p class="small center mt-s">Illustrative example.</p>
+    </div>
   </section>
 
-</div>
+  <!-- E. A MOMENT FOR YOURSELF: breathwork, no sound, start, pause, reset -->
+  <section class="band band--void" id="breathe">
+    <div class="wrap center">
+      <header class="chapter-head center reveal">
+        <p class="label">Breathwork</p>
+        <h2 class="h2">A moment for yourself.</h2>
+      </header>
+      <div class="breath reveal" data-breath>
+        <div class="breath-orb">
+          <div class="breath-core" data-breath-core></div>
+          <div class="breath-read"><span class="breath-phase" data-breath-phase>Ready</span><span class="breath-count" data-breath-count aria-hidden="true"></span></div>
+        </div>
+        <p class="breath-status" data-breath-status role="status">Box breathing. Four counts in, hold, out, hold. Three rounds, no sound.</p>
+        <div class="breath-controls">
+          <button class="btn btn--gold" type="button" data-breath-start>Start</button>
+          <button class="btn btn--line" type="button" data-breath-pause hidden>Pause</button>
+          <button class="btn btn--line" type="button" data-breath-reset hidden>Reset</button>
+        </div>
+        <p class="small">Breathe gently. Stop if you feel light-headed. Never practise in water or while driving.</p>
+        <a class="link-arrow" href="/app.html#tools">See the wellbeing tools in FORGE</a>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  <div class="f-ghost" aria-hidden="true">Built Not Born</div>
-  <p class="f-brand">Built Not Born</p>
-  <p class="f-tag">Steel is forged with fire. So are you.</p>
-  <div class="f-links">
-    <a href="index.html">Home</a>
-    <a href="app.html">The App</a>
-    <a href="journal.html">The Journal</a>
-    <a href="tools.html">Tools</a>
-    <a href="about.html">About</a>
-    <a href="community.html">Community</a>
-    <a href="mailto:admin@builtnotborn.uk">admin@builtnotborn.uk</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-    <a href="https://www.instagram.com/forge.builtnotborn">Instagram</a>
+  <!-- F. FOR BUSINESS -->
+  <section class="band band--bone" id="business">
+    <div class="wrap">
+      <div class="statement reveal">
+        <div>
+          <p class="label">For Business</p>
+          <h2 class="h2">Behind every business are people.</h2>
+        </div>
+        <div class="statement-side">
+          <p class="lead">Give your team access to practical tools for everyday mental wellbeing.</p>
+          <a class="link-arrow mt-m" href="/business.html">Explore workplace wellbeing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. TOOLS: Upp, kept small -->
+  <section class="band band--paper band--tight" id="tools">
+    <div class="wrap">
+      <div class="tool-teaser reveal">
+        <img class="tool-shot" src="/assets/img/upp/upp-01-get-up-400.webp" srcset="/assets/img/upp/upp-01-get-up-400.webp 400w, /assets/img/upp/upp-01-get-up-800.webp 800w" sizes="(min-width: 860px) 176px, 26vw" width="400" height="870" alt="Upp on iPhone: get up to switch it off." loading="lazy" decoding="async" />
+        <div>
+          <img class="app-icon" src="/assets/img/upp/upp-icon-128.webp" width="128" height="128" alt="" loading="lazy" />
+          <p class="label">Tools</p>
+          <h2 class="h3">Up and out. Scan to stop.</h2>
+          <p class="body">Upp is an NFC alarm clock for iPhone. <span data-fact="upp.priceLine">£0.99, one-time purchase</span>.</p>
+          <a class="link-arrow" href="/tools.html">Explore tools</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. CLOSING: the creed, three routes, then the newsletter -->
+  <section class="band band--void closing" id="closing">
+    <div class="wrap">
+      <p class="creed" aria-hidden="true"><span>Built</span><span>Not</span><span>Born</span></p>
+      <p class="creed-line">The man you want to become is built, not born.</p>
+      <div class="routes">
+        <div class="route">
+          <p class="label">The app</p>
+          <h2 class="h3">Download FORGE</h2>
+          <a class="store-badge" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="closing"><img src="/assets/img/badges/app-store-badge-black.svg" width="144" height="48" alt="Download FORGE on the App Store" loading="lazy" /></a>
+        </div>
+        <div class="route">
+          <p class="label">The journal</p>
+          <h2 class="h3">90 days on paper</h2>
+          <a class="btn btn--line" href="https://amzn.eu/d/0j9cRIJA" data-link="forgeJournal.amazonUrl" data-track="forge_journal_amazon_click" data-track-loc="closing" rel="noopener">Buy the Journal on Amazon</a>
+        </div>
+        <div class="route">
+          <p class="label">For employers</p>
+          <h2 class="h3">Workplace access</h2>
+          <a class="btn btn--line" href="/business.html">Explore For Business</a>
+        </div>
+      </div>
+
+      <div class="newsletter" id="newsletter">
+        <h2 class="h3">Occasional emails. Nothing else.</h2>
+        <form class="inline-form" data-form="newsletter" data-success="newsletter-done" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="cc92d468-ca63-4c28-8e18-401920ae83b7" />
+          <input type="hidden" name="from_name" value="Built Not Born" />
+          <input type="hidden" name="subject" value="Built Not Born newsletter signup" />
+          <div class="field">
+            <label class="sr-only" for="nl-email">Email address</label>
+            <input id="nl-email" type="email" name="email" placeholder="Email address" autocomplete="email" required />
+          </div>
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true" />
+          <button class="btn btn--line" type="submit">Sign up</button>
+          <p class="form-status" role="status" style="flex-basis:100%"></p>
+        </form>
+        <p class="form-success" id="newsletter-done" hidden>You're on the list.</p>
+        <p class="small">Used only to send you Built Not Born updates. See the <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-mark" aria-hidden="true">Built Not Born</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand" aria-label="Built Not Born, home"><span class="spark" aria-hidden="true"></span><span class="brand-text">Built Not Born</span></a>
+        <p>Tools for self-reflection, mental wellbeing and personal growth.</p>
+        <p><a href="mailto:admin@builtnotborn.uk" data-link="site.email">admin@builtnotborn.uk</a></p>
+      </div>
+      <nav aria-label="Products">
+        <p class="footer-head">Products</p>
+        <ul>
+          <li><a href="/app.html">FORGE App</a></li>
+          <li><a href="/journal.html">FORGE Journal</a></li>
+          <li><a href="/business.html">For Business</a></li>
+          <li><a href="/tools.html">Tools</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="footer-head">Company</p>
+        <ul>
+          <li><a href="/science.html">Our Science</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/community.html">Community</a></li>
+          <li><a href="/about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <p class="footer-head">Help</p>
+        <ul>
+          <li><a href="/app.html#support">Support</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="https://www.instagram.com/forge.builtnotborn" data-link="site.instagram" rel="noopener">Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p>FORGE is a self-reflection tool. It is not therapy, medical advice or an emergency service. In the UK, call 999 in an emergency or Samaritans on 116 123.</p>
+      <p>Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Amazon is a trademark of Amazon.com, Inc. or its affiliates.</p>
+      <p>© 2026 Built Not Born. Created by Joe Hilton.</p>
+    </div>
   </div>
-  <p class="f-copy">© 2026 Built Not Born · Created by Joe Hilton</p>
 </footer>
+<!-- /footer -->
 
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/home.js" defer></script>
+<script src="/assets/js/site.js?v=20261126" defer></script>
+<script src="/assets/js/experience.js?v=20261126" defer></script>
+<script src="/assets/js/home.js?v=20261126" defer></script>
 </body>
 </html>
