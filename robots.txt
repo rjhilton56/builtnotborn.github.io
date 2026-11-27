@@ -1,7 +1,10 @@
 User-agent: *
 Allow: /
-# Historical prototypes — not for indexing
-Disallow: /index-showpiece.html
-Disallow: /index-v1.html
+# Working files, not pages
+Disallow: /docs/
+Disallow: /tools/
+Disallow: /partials/
+Disallow: /data/
+Disallow: /RESTORE.md
 
 Sitemap: https://www.builtnotborn.uk/sitemap.xml
