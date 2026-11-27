@@ -172,6 +172,8 @@ button{font:inherit;color:inherit}
   font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-radius:2px;
   transition:background-color .2s,opacity .3s,visibility .3s}
 .nav-cta:hover{background:var(--ember)}
+.nav-on-light .site-header:not(.is-scrolled):not(.menu-open) .nav-cta{background:var(--ink);color:var(--bone)}
+.nav-on-light .site-header:not(.is-scrolled):not(.menu-open) .nav-cta:hover{background:#000}
 .nav-burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;width:2.75rem;height:2.75rem;padding:0 .5rem;background:none;border:0;cursor:pointer}
 .nav-burger i{display:block;height:1px;width:22px;background:currentColor;transition:transform .3s var(--ease-out),opacity .2s,width .3s}
 .nav-burger i:nth-child(3){width:14px}
@@ -567,13 +569,23 @@ html:not(.js) .switcher-panels > [hidden],html:not(.js) .pages-stage > [hidden]{
 .notice p{color:var(--fg-soft)}
 .notice p + p{margin-top:.6rem}
 
+/* journal hero */
+.journal-hero-media{display:flex;justify-content:center}
+.journal-hero .book{--book-w:min(46vw,13rem)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.75rem}
+.buy-price{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.6rem);line-height:1;color:var(--fg)}
+.btn--lg{min-height:3.5rem;padding-inline:2.25rem;font-size:.875rem}
+@media (min-width:920px){.journal-hero .book{--book-w:22rem}}
+
 /* journal pages viewer */
 .pages{display:grid;gap:1.5rem}
 .pages-stage{position:relative;display:grid;place-items:center;padding:clamp(1rem,4vw,2.5rem);background:var(--surface)}
 .page-sheet{display:block;width:min(100%,34rem);padding:0;border:0;background:#fff;cursor:zoom-in;
   box-shadow:0 1px 1px rgba(0,0,0,.18),0 22px 44px -22px rgba(0,0,0,.45)}
 .page-sheet img{width:100%}
-.js .pages-stage .page-sheet[hidden]{display:none}
+.pages-stage > [role="tabpanel"]{width:100%;display:grid;justify-items:center}
+@keyframes pageTurn{from{opacity:0;transform:perspective(1400px) rotateY(-16deg)}to{opacity:1;transform:none}}
+.js .pages-stage > [role="tabpanel"]:not([hidden]) .page-sheet{transform-origin:left center;animation:pageTurn .5s var(--ease-out)}
 .pages-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 .page-tab{display:grid;gap:.5rem;justify-items:start;text-align:left;padding:.75rem;background:none;border:1px solid var(--rule);cursor:pointer;color:var(--fg-soft);font-size:.8125rem;line-height:1.35;transition:border-color .2s,color .2s}
 .page-tab img{width:100%;max-width:5.5rem;border:1px solid var(--rule)}
