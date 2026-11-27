@@ -325,6 +325,8 @@ html:not(.js) .mobile-menu{display:none}
   .hero-store .store-note{margin-top:.1rem;text-align:center;color:var(--ash)}
   .hero-products{grid-template-columns:auto auto;justify-content:center;gap:3rem;border-top:0;padding-top:0}
   .hero-foot{padding-bottom:1.75rem}
+}
+@media (min-width:1280px){
   .strike-hint{display:flex;position:absolute;z-index:4;right:clamp(1.5rem,6vw,6rem);top:24%;flex-direction:column;align-items:center;gap:.6rem;pointer-events:none;
     font-size:.6875rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ash);transition:opacity .6s}
   .strike-hint::before{content:"";width:34px;height:34px;border:1px solid rgba(232,163,61,.5);border-radius:50%;animation:hintPulse 2.4s ease-out infinite}
@@ -577,6 +579,7 @@ html:not(.js) .switcher-panels > [hidden],html:not(.js) .pages-stage > [hidden]{
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.75rem}
 .buy-price{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.6rem);line-height:1;color:var(--fg)}
 .btn--lg{min-height:3.5rem;padding-inline:2.25rem;font-size:.875rem}
+@media (max-height:700px) and (max-width:919px){.journal-hero .book{--book-w:min(38vw,11rem)}}
 @media (min-width:920px){.journal-hero .book{--book-w:22rem}}
 
 /* journal pages viewer */
@@ -637,7 +640,8 @@ details.more > div > * + *{margin-top:.8rem}
 
 /* Upp */
 .shots{display:flex;justify-content:center;gap:clamp(.75rem,2vw,1rem)}
-.shots img{width:min(42vw,10.75rem);height:auto;border-radius:clamp(12px,3vw,16px)}
+.shots{max-width:100%}
+.shots img{flex:0 1 min(42vw,10.75rem);min-width:0;width:auto;height:auto;border-radius:clamp(12px,3vw,16px)}
 .upp-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:1.75rem 1rem;max-width:48rem;padding-top:2rem;border-top:1px solid var(--rule)}
 .upp-steps li{display:grid;gap:.6rem;justify-items:start;font-size:.9375rem;color:var(--fg-soft)}
 .upp-steps svg{width:2.75rem;height:2.75rem;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
