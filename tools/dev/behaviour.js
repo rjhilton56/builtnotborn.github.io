@@ -120,7 +120,14 @@ const WEB3 = 'https://api.web3forms.com/submit';
     const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, isMobile: engine === 'chromium' ? true : undefined, hasTouch: true });
     await page.goto(base + '/journal.html', { waitUntil: 'load' });
     await page.waitForTimeout(300);
-    ok('mobile nav: the wordmark shows first, the buy button is hidden at the top', await page.evaluate(() => getComputedStyle(document.querySelector('.nav-cta')).visibility === 'hidden' && getComputedStyle(document.querySelector('.brand-text')).visibility === 'visible'));
+    // the wordmark and the button share the bar at every width; the full measurement sweep is separate
+    const bar = () => page.evaluate(() => {
+      const t = document.querySelector('.site-nav .brand-text'), c = document.querySelector('.site-nav .nav-cta');
+      const r = document.createRange(); r.selectNodeContents(t);
+      return { both: getComputedStyle(t).visibility === 'visible' && getComputedStyle(c).visibility === 'visible', gap: c.getBoundingClientRect().left - r.getBoundingClientRect().right, label: c.innerText.trim().toLowerCase(), h: c.getBoundingClientRect().height };
+    });
+    const atTop = await bar();
+    ok('mobile nav: wordmark and "Buy on Amazon" both show at the top, apart, 44px tall', atTop.both && atTop.gap >= 8 && atTop.label === 'buy on amazon' && atTop.h >= 44, `gap ${atTop.gap.toFixed(1)}px`);
     await page.locator('.nav-burger').click();
     await page.waitForTimeout(600);
     ok('mobile nav: the menu drops down and is announced as expanded', (await page.locator('.nav-burger').getAttribute('aria-expanded')) === 'true' && (await page.locator('.mm-primary a').first().isVisible()));
@@ -129,7 +136,8 @@ const WEB3 = 'https://api.web3forms.com/submit';
     ok('mobile nav: Escape closes the menu', (await page.locator('.nav-burger').getAttribute('aria-expanded')) === 'false' && (await page.evaluate(() => document.getElementById('mobile-menu').inert)));
     await page.evaluate(() => window.scrollTo(0, 1600));
     await page.waitForTimeout(700);
-    ok('mobile nav: after the hero the bar shows "Buy on Amazon"', await page.evaluate(() => getComputedStyle(document.querySelector('.nav-cta')).visibility === 'visible' && document.querySelector('.nav-cta').textContent.trim() === 'Buy on Amazon' && document.getElementById('site-header').classList.contains('is-scrolled')));
+    const scrolled = await bar();
+    ok('mobile nav: scrolled, the wordmark and "Buy on Amazon" still both show, apart', scrolled.both && scrolled.gap >= 8 && scrolled.label === 'buy on amazon' && (await page.evaluate(() => document.getElementById('site-header').classList.contains('is-scrolled'))), `gap ${scrolled.gap.toFixed(1)}px`);
     ok('mobile: no second sticky bar', await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position) && e.offsetHeight > 0 && !e.closest('.site-header')).length === 0));
     await ctx.close();
   }
