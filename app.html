@@ -1,400 +1,345 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FORGE App · AI Journal App for Men | Built Not Born</title>
-<meta name="description" content="FORGE is an AI journal app for men. Write what happened and FORGE helps you see what keeps happening: a daily check-in, a reflection written from your own words plus reset tools for the state you're in. Coming soon to iOS." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FORGE: AI Journal App for Men on iPhone · Built Not Born</title>
+<meta name="description" content="FORGE is a private AI journal for men on iPhone. Check in each day, receive a personalised reflection and see the patterns in your habits. Free to download." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<meta name="theme-color" content="#0A0A0B" />
 <link rel="canonical" href="https://www.builtnotborn.uk/app.html" />
 <meta property="og:site_name" content="Built Not Born" />
-<meta property="og:title" content="FORGE App · AI Journal App for Men" />
-<meta property="og:description" content="Write what happened. FORGE helps you see what keeps happening. An AI journal app for men, coming soon to iOS." />
+<meta property="og:title" content="FORGE: AI Journal for Men. Your words. A new perspective." />
+<meta property="og:description" content="Check in with yourself, receive personalised AI reflections and discover patterns in your thoughts, habits and wellbeing. Free to download for iPhone." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.builtnotborn.uk/app.html" />
-<!-- TODO: real 1200x630 PNG exports still to be supplied for assets/img/og/ -->
 <meta property="og:image" content="https://www.builtnotborn.uk/assets/img/og/og-app.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="A handwritten journal entry becoming an AI coaching reflection" />
+<meta property="og:image:alt" content="The FORGE app on iPhone, showing the home screen and a personalised reflection." />
 <meta property="og:locale" content="en_GB" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="FORGE App · AI Journal App for Men" />
-<meta name="twitter:description" content="Write what happened. FORGE helps you see what keeps happening. An AI journal app for men, coming soon to iOS." />
-<meta name="twitter:image" content="https://www.builtnotborn.uk/assets/img/og/og-app.png" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","@id":"https://www.builtnotborn.uk/app.html#app","name":"FORGE","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"An AI journal app for men built around a daily check-in. FORGE reads what you wrote, answers it, then draws on your history as the record grows. Guided breathwork, meditation, visualisation and timed writing sprints are included.","url":"https://www.builtnotborn.uk/app.html","image":"https://www.builtnotborn.uk/assets/img/og/og-app.png","publisher":{"@type":"Organization","@id":"https://www.builtnotborn.uk/#org","name":"Built Not Born","url":"https://www.builtnotborn.uk/"},"offers":{"@type":"Offer","price":"7.99","priceCurrency":"GBP","availability":"https://schema.org/PreOrder","description":"Free to try at launch, then £7.99 per month for everything in the app. One tier."}},
-{"@type":"FAQPage","@id":"https://www.builtnotborn.uk/app.html#faq","mainEntity":[
-{"@type":"Question","name":"What is the FORGE app?","acceptedAnswer":{"@type":"Answer","text":"An AI journal app for men built around a daily check-in. FORGE writes a reflection from your own words, then draws on your record as it grows. Guided breathwork, generated meditation and visualisation are included."}},
-{"@type":"Question","name":"When does FORGE launch?","acceptedAnswer":{"@type":"Answer","text":"FORGE is coming soon to iOS. Join early access on the community page and you'll hear the moment it lands."}},
-{"@type":"Question","name":"How long do I use FORGE?","acceptedAnswer":{"@type":"Answer","text":"There is no programme to finish. FORGE is built for ongoing use. Keep using it for as long as it earns its place. Only the paper journal runs to 90 days."}},
-{"@type":"Question","name":"Is FORGE free?","acceptedAnswer":{"@type":"Answer","text":"FORGE will be free to try when it launches on iOS. After that it is £7.99 per month for everything in the app. One tier. The physical FORGE Journal is a separate product at £14.99 on Amazon."}},
-{"@type":"Question","name":"Do I need the paper journal to use the app?","acceptedAnswer":{"@type":"Answer","text":"No. The app is a complete system on its own. Type your check-in directly and everything works. The FORGE Journal is its own complete product too. If you choose to use both, you can scan handwritten pages and get coached from your own handwriting. The bridge is optional. The philosophy isn't."}},
-{"@type":"Question","name":"Is my journal private?","acceptedAnswer":{"@type":"Answer","text":"Yes. No feed, no followers, no social layer. Your entries are locked to your account. They're never sold."}},
-{"@type":"Question","name":"Is FORGE coming to Android?","acceptedAnswer":{"@type":"Answer","text":"FORGE launches on iOS first. Android is planned. Join the Built Not Born list and you'll hear when it lands."}}
-]}]}
+<link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+<!-- head:shared -->
+<meta name="theme-color" content="#0A0A0B" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126" />
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__bnbReady)document.documentElement.classList.add('reveal-all')},2500);</script>
+<!-- /head:shared -->
+<script type="application/ld+json" data-ld="forgeApp">
+{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://www.builtnotborn.uk/app.html#app","name":"FORGE: AI Journal for Men","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","description":"A private AI journal for men. Check in each day, receive a personalised reflection written from your own words and see the patterns across your weeks.","url":"https://www.builtnotborn.uk/app.html","installUrl":"https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073","image":"https://www.builtnotborn.uk/assets/img/og/og-app.png","publisher":{"@id":"https://www.builtnotborn.uk/#org"},"offers":[{"@type":"Offer","name":"Download","price":"0","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073"},{"@type":"Offer","name":"Monthly subscription","price":"7.99","priceCurrency":"GBP","description":"First reflection free. 7-day free trial for eligible new subscribers, then £7.99 a month.","url":"https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073"}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/site.css" />
+<script type="application/ld+json" data-ld="faq">
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.builtnotborn.uk/app.html#faq","mainEntity":[{"@type":"Question","name":"Is FORGE free?","acceptedAnswer":{"@type":"Answer","text":"FORGE is free to download and your first reflection is free. After that, AI features need a subscription. Eligible new subscribers get a 7-day free trial, then pay £7.99 a month through their Apple account."}},{"@type":"Question","name":"How do I cancel?","acceptedAnswer":{"@type":"Answer","text":"In your iPhone Settings, tap your name, then Subscriptions. Cancel at least 24 hours before the trial or renewal ends. Deleting your FORGE account does not cancel the subscription."}},{"@type":"Question","name":"Which devices does it work on?","acceptedAnswer":{"@type":"Answer","text":"FORGE is built for iPhone and needs iOS 15.1 or later. There is no Android version."}},{"@type":"Question","name":"Where is FORGE available?","acceptedAnswer":{"@type":"Answer","text":"FORGE is currently available on the UK App Store."}},{"@type":"Question","name":"Is my journal private?","acceptedAnswer":{"@type":"Answer","text":"Yes. FORGE is not a social feed. Your entries are stored in your account and sent securely to our AI provider to write your reflections. They are never sold or shared with advertisers. You can delete any entry or your whole account at any time."}},{"@type":"Question","name":"Who is FORGE for?","acceptedAnswer":{"@type":"Answer","text":"FORGE is written for men aged 18 and over who want to know themselves better, build better habits and move forward with purpose."}},{"@type":"Question","name":"Is FORGE therapy?","acceptedAnswer":{"@type":"Answer","text":"No. FORGE is a self-reflection tool. It is not therapy, medical advice or a crisis service. Reflections are written by AI and can be wrong. Use your own judgement."}}]}
+</script>
 </head>
-<body>
-
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-<canvas id="page-sparks" data-density="70000" data-always="true"></canvas>
-
-<!-- DESCENT RAIL -->
-<aside id="rail" aria-hidden="true">
-  <a class="stop" href="#pipeline">The System</a>
-  <div class="track"><i id="rail-fill"></i></div>
-  <a class="stop" href="#inside-forge">Inside FORGE</a>
-  <a class="stop" href="#compare">The Proof</a>
-  <a class="stop" href="#get-forge">Get It</a>
-</aside>
-
-<nav class="site-nav" id="nav">
-  <a href="index.html" class="brand"><span class="spark"></span><span class="brand-full">Built Not Born</span><span class="brand-abbr">BNB</span></a>
-  <div class="nav-right">
-    <div class="nav-links">
-      <a href="app.html">The App</a>
-      <a href="journal.html">The Journal</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="community.html">Community</a>
+<body data-page="app" data-cta="forge">
+<!-- nav -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="/" class="brand" aria-label="Built Not Born, home"><span class="spark" aria-hidden="true"></span><span class="brand-text">Built Not Born</span></a>
+    <ul class="nav-links">
+      <li><a href="/app.html" aria-current="page">FORGE App</a></li>
+      <li><a href="/journal.html">FORGE Journal</a></li>
+      <li><a href="/business.html">For Business</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="nav">Download FORGE</a>
+      <button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </button>
     </div>
-    <a href="community.html#waitlist" class="nav-cta" data-app-cta>Join Early Access</a>
-    <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
+  </nav>
+  <div id="mobile-menu" class="mobile-menu">
+    <ul class="mm-primary">
+      <li><a href="/app.html" aria-current="page">FORGE App</a></li>
+      <li><a href="/journal.html">FORGE Journal</a></li>
+      <li><a href="/business.html">For Business</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+    </ul>
+    <ul class="mm-secondary">
+      <li><a href="/science.html">Our Science</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/community.html">Community</a></li>
+      <li><a href="/about.html#contact">Contact</a></li>
+      <li><a href="/app.html#support">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+    </ul>
+    <a class="store-badge" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="menu"><img src="/assets/img/badges/app-store-badge-black.svg" width="144" height="48" alt="Download FORGE on the App Store" /></a>
   </div>
-</nav>
-<div id="mobile-menu">
-  <a href="index.html">Home</a>
-  <a href="app.html">The App</a>
-  <a href="journal.html">The Journal</a>
-  <a href="tools.html">Tools</a>
-  <a href="about.html">About</a>
-  <a href="community.html">Community</a>
-</div>
+</header>
+<!-- /nav -->
 
-  <!-- HERO — the product demonstrating itself: handwriting → embers → the coach answers
-       (ported from the approved forge-hero concept). Full-bleed, outside #content. -->
-  <section class="app-hero" id="app-hero-section">
-    <canvas class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="ghost" aria-hidden="true">FORGE</div>
-    <div class="heat" aria-hidden="true"></div>
+<main id="main">
 
-    <div class="stack">
-      <p class="eyebrow fade">Forge · The App</p>
-      <h1 class="fade">The <em>AI journal app</em> for men.</h1>
-      <p class="sub fade">Write what happened. FORGE helps you see what keeps happening.</p>
-      <p class="sub fade">FORGE reads your words and answers them. Every entry becomes part of a record it draws on, so the longer you use it the more context it has. No paper required.</p>
-
-      <div class="actions fade">
-        <a href="community.html#waitlist" class="btn-hero magnetic" data-app-cta>Join Early Access</a>
-        <p class="alt-line">or explore <a href="journal.html">the journal</a></p>
-        <p class="hero-note">Coming soon to iOS · Early access open</p>
-      </div>
-
-      <div class="stage">
-        <div class="panel paper">
-          <span class="tag">Your page · Tuesday</span>
-          <div class="hand-wrap">
-            <span class="hand">Snapped at him again today. Third time this week.</span>
-            <span class="pen" aria-hidden="true"></span>
+  <!-- HERO -->
+  <section class="band band--void page-hero" id="top" data-hero>
+    <div class="wrap hero-split">
+      <div>
+        <p class="label">FORGE App</p>
+        <h1 class="display">Your words. <em class="nowrap">A new perspective.</em></h1>
+        <p class="lead">Check in with yourself, receive personalised AI reflections and discover patterns in your thoughts, habits and wellbeing.</p>
+        <div class="download">
+          <div class="download-main">
+            <a class="store-badge store-badge--lg" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="hero"><img src="/assets/img/badges/app-store-badge-black.svg" width="168" height="56" alt="Download FORGE on the App Store" /></a>
+            <p class="store-note"><strong>Available for iPhone.</strong></p>
+          </div>
+          <div class="qr">
+            <img src="/assets/img/qr/forge-app-qr-brand.svg" width="100" height="100" alt="QR code for FORGE on the App Store" />
+            <p>Scan with your iPhone to download FORGE.</p>
           </div>
         </div>
-        <div class="panel coach">
-          <span class="tag gold">Forge</span>
-          <p class="reply">Three times this week, each one after a short night. That isn't temper. That's sleep.</p>
-          <p class="alt-line">A blank page would have recorded that sentence. It wouldn't have counted it.</p>
-          <p class="hero-note">Illustrative example.</p>
+        <p class="store-note mt-s" data-fact="forgeApp.termsLine">Free to download. Your first reflection is free. Eligible new subscribers then get a 7-day free trial, then £7.99 a month unless cancelled.</p>
+      </div>
+      <div class="phone-pair">
+        <img class="device" src="/assets/img/app/home-450.webp" srcset="/assets/img/app/home-450.webp 450w, /assets/img/app/home-600.webp 600w, /assets/img/app/home-900.webp 900w" sizes="(min-width: 920px) 240px, 44vw" width="450" height="928" alt="FORGE home screen on iPhone: day 6, a six-day streak, today's priority and the button to begin today's check-in." fetchpriority="high" />
+        <img class="device" src="/assets/img/app/reflection-450.webp" srcset="/assets/img/app/reflection-450.webp 450w, /assets/img/app/reflection-600.webp 600w, /assets/img/app/reflection-900.webp 900w" sizes="(min-width: 920px) 204px, 38vw" width="450" height="928" alt="A FORGE reflection on iPhone, written in response to that day's journal entry." />
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. DAILY CHECK-INS -->
+  <section class="band band--bone" id="check-ins">
+    <div class="wrap feature" data-switcher>
+      <div class="feature-text reveal">
+        <p class="label">Daily check-ins</p>
+        <h2 class="h2">Check in with yourself.</h2>
+        <p class="body">A few minutes each evening. Log your mood, stress, energy and habits. Note a win. Write what is on your mind, with a personalised prompt when you need a place to start. Finish by choosing one priority for tomorrow.</p>
+        <div class="switcher-tabs" role="tablist" aria-label="Steps in the check-in">
+          <button class="chip" type="button" role="tab" id="ci-tab-mood" aria-controls="ci-mood" aria-selected="true">How you feel</button>
+          <button class="chip" type="button" role="tab" id="ci-tab-energy" aria-controls="ci-energy" aria-selected="false">Energy and stress</button>
+          <button class="chip" type="button" role="tab" id="ci-tab-win" aria-controls="ci-win" aria-selected="false">Your win</button>
+          <button class="chip" type="button" role="tab" id="ci-tab-write" aria-controls="ci-write" aria-selected="false">Write</button>
+        </div>
+      </div>
+      <div class="feature-media switcher-panels">
+        <div role="tabpanel" id="ci-mood" aria-labelledby="ci-tab-mood">
+          <img class="device" src="/assets/img/app/checkin-mood-450.webp" srcset="/assets/img/app/checkin-mood-450.webp 450w, /assets/img/app/checkin-mood-600.webp 600w, /assets/img/app/checkin-mood-900.webp 900w" sizes="(min-width: 920px) 272px, 64vw" width="450" height="928" alt="Check-in step one: How are you feeling? Six options including happy, sad, anxious and calm." loading="lazy" decoding="async" />
+        </div>
+        <div role="tabpanel" id="ci-energy" aria-labelledby="ci-tab-energy" hidden>
+          <img class="device" src="/assets/img/app/checkin-energy-450.webp" srcset="/assets/img/app/checkin-energy-450.webp 450w, /assets/img/app/checkin-energy-600.webp 600w, /assets/img/app/checkin-energy-900.webp 900w" sizes="(min-width: 920px) 272px, 64vw" width="450" height="928" alt="Check-in: energy level and stress level, each scored from one to five." loading="lazy" decoding="async" />
+        </div>
+        <div role="tabpanel" id="ci-win" aria-labelledby="ci-tab-win" hidden>
+          <img class="device" src="/assets/img/app/checkin-win-450.webp" srcset="/assets/img/app/checkin-win-450.webp 450w, /assets/img/app/checkin-win-600.webp 600w, /assets/img/app/checkin-win-900.webp 900w" sizes="(min-width: 920px) 272px, 64vw" width="450" height="928" alt="Check-in step three: your win, a human moment and what you are grateful for." loading="lazy" decoding="async" />
+        </div>
+        <div role="tabpanel" id="ci-write" aria-labelledby="ci-tab-write" hidden>
+          <img class="device" src="/assets/img/app/checkin-write-450.webp" srcset="/assets/img/app/checkin-write-450.webp 450w, /assets/img/app/checkin-write-600.webp 600w, /assets/img/app/checkin-write-900.webp 900w" sizes="(min-width: 920px) 272px, 64vw" width="450" height="928" alt="Check-in step four: a space to write, with a prompt shaped by an earlier check-in." loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. REFLECTIONS AND FORGE INSIGHT -->
+  <section class="band band--void" id="reflections">
+    <div class="wrap feature feature--flip">
+      <div class="feature-text reveal">
+        <p class="label">AI reflections</p>
+        <h2 class="h2">A reflection that's <em>about you.</em></h2>
+        <p class="body">FORGE uses your own words, goals and values to write a reflection on your day. It helps you see your thoughts and choices from another angle.</p>
+        <h3 class="h3 mt-m">FORGE Insight</h3>
+        <p class="body">One tough day is just one day. When the same thing keeps showing up, it is worth understanding. FORGE Insight looks across your check-ins and weekly reviews to point out recurring themes.</p>
+      </div>
+      <div class="feature-media phone-row">
+        <img class="device" src="/assets/img/app/reflection-450.webp" srcset="/assets/img/app/reflection-450.webp 450w, /assets/img/app/reflection-600.webp 600w, /assets/img/app/reflection-900.webp 900w" sizes="(min-width: 920px) 224px, 42vw" width="450" height="928" alt="A journal entry followed by the FORGE reflection written from it." loading="lazy" decoding="async" />
+        <img class="device" src="/assets/img/app/insight-450.webp" srcset="/assets/img/app/insight-450.webp 450w, /assets/img/app/insight-600.webp 600w, /assets/img/app/insight-900.webp 900w" sizes="(min-width: 920px) 224px, 42vw" width="450" height="928" alt="FORGE Insight: a longer reflection looking back across the last week of check-ins." loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HABITS, GOALS, PROGRESS, WHEEL OF LIFE -->
+  <section class="band band--bone" id="progress">
+    <div class="wrap feature">
+      <div class="feature-text reveal">
+        <p class="label">Habits, goals and progress</p>
+        <h2 class="h2">Track what matters.</h2>
+        <p class="body">Set goals, track habits and keep a streak. Every check-in is kept in your journal, so you can look back at any day.</p>
+        <ul class="lines">
+          <li><strong>Habits and streaks</strong>See the days you showed up. Mark the milestones along the way.</li>
+          <li><strong>Wheel of Life</strong>Score eight areas of your life each month. See how things shift over time.</li>
+          <li><strong>Weekly, monthly and 90-day reviews</strong>Step back from the day and look at the stretch.</li>
+        </ul>
+      </div>
+      <div class="feature-media phone-row">
+        <img class="device" src="/assets/img/app/streak-450.webp" srcset="/assets/img/app/streak-450.webp 450w, /assets/img/app/streak-600.webp 600w, /assets/img/app/streak-900.webp 900w" sizes="(min-width: 920px) 224px, 42vw" width="450" height="928" alt="A seven-day streak screen in FORGE." loading="lazy" decoding="async" />
+        <img class="device" src="/assets/img/app/journal-history-450.webp" srcset="/assets/img/app/journal-history-450.webp 450w, /assets/img/app/journal-history-600.webp 600w, /assets/img/app/journal-history-900.webp 900w" sizes="(min-width: 920px) 224px, 42vw" width="450" height="928" alt="The journal in FORGE: past reflections, Wheel of Life history and a list of daily entries." loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WELLBEING TOOLS -->
+  <section class="band band--void" id="tools">
+    <div class="wrap feature feature--flip">
+      <div class="feature-text reveal">
+        <p class="label">Wellbeing tools</p>
+        <h2 class="h2">Reset when you need to.</h2>
+        <p class="body">A toolkit for the moments between check-ins.</p>
+        <ul class="lines">
+          <li><strong>Guided meditation</strong>Tailored to your day.</li>
+          <li><strong>Visualisation</strong>Shaped by your goals.</li>
+          <li><strong>Breathwork</strong>Guided breathing patterns.</li>
+          <li><strong>Tools for difficult moments</strong>Including Perspective Shift and Strikes, a space to write without stopping.</li>
+        </ul>
+        <p class="small mt-s">Daily fair-use limits apply to AI features and guided audio.</p>
+        <a class="link-arrow mt-s" href="/tools.html#breathe">Try a breathing exercise</a>
+      </div>
+      <div class="feature-media">
+        <img class="device" src="/assets/img/app/toolkit-450.webp" srcset="/assets/img/app/toolkit-450.webp 450w, /assets/img/app/toolkit-600.webp 600w, /assets/img/app/toolkit-900.webp 900w" sizes="(min-width: 920px) 272px, 64vw" width="450" height="932" alt="The FORGE toolkit: guided meditation, visualisation, F.I.R.E. Stack, breathwork, Perspective Shift and Strikes." loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PAPER TO DIGITAL -->
+  <section class="band band--paper" id="paper">
+    <div class="wrap feature">
+      <div class="feature-text reveal">
+        <p class="label">Paper to digital</p>
+        <h2 class="h2">Keep your paper journal.</h2>
+        <p class="body">Already using the FORGE Journal? Photograph a page. FORGE reads your handwriting into your check-in and reflects on it like any other entry. The photo itself is not kept.</p>
+        <div class="btn-row mt-m">
+          <a class="link-arrow" href="/journal.html">Explore the Journal</a>
+        </div>
+      </div>
+      <div class="feature-media">
+        <span class="page-sheet" style="cursor:default;max-width:22rem"><img src="/assets/img/journal/page-reflect-prepare-480.webp" srcset="/assets/img/journal/page-reflect-prepare-480.webp 480w, /assets/img/journal/page-reflect-prepare-800.webp 800w" sizes="(min-width: 920px) 352px, 86vw" width="480" height="710" alt="A page from the FORGE Journal: Day 1, reflect and prepare, with lines for free writing and tomorrow's number one priority." loading="lazy" decoding="async" /></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS, TERMS, PRIVACY, SUPPORT -->
+  <section class="band band--bone" id="faq">
+    <div class="wrap">
+      <header class="chapter-head reveal">
+        <p class="label">Questions</p>
+        <h2 class="h2">Before you download.</h2>
+      </header>
+      <div class="faq">
+        <details class="faq-item"><summary>Is FORGE free?</summary>
+          <div class="faq-a"><p>FORGE is free to download and your first reflection is free. After that, AI features need a subscription. Eligible new subscribers get a 7-day free trial, then pay <span data-fact="forgeApp.subscription">£7.99 a month</span> through their Apple account.</p></div></details>
+        <details class="faq-item"><summary>How do I cancel?</summary>
+          <div class="faq-a"><p>In your iPhone Settings, tap your name, then Subscriptions. Cancel at least 24 hours before the trial or renewal ends. Deleting your FORGE account does not cancel the subscription.</p></div></details>
+        <details class="faq-item"><summary>Which devices does it work on?</summary>
+          <div class="faq-a"><p>FORGE is built for iPhone and needs <span data-fact="forgeApp.requires">iOS 15.1 or later</span>. There is no Android version.</p></div></details>
+        <details class="faq-item"><summary>Where is FORGE available?</summary>
+          <div class="faq-a"><p>FORGE is currently available on the UK App Store.</p></div></details>
+        <details class="faq-item"><summary>Is my journal private?</summary>
+          <div class="faq-a"><p>Yes. FORGE is not a social feed. Your entries are stored in your account and sent securely to our AI provider to write your reflections. They are never sold or shared with advertisers. You can delete any entry or your whole account at any time.</p></div></details>
+        <details class="faq-item"><summary>Who is FORGE for?</summary>
+          <div class="faq-a"><p>FORGE is written for men aged 18 and over who want to know themselves better, build better habits and move forward with purpose.</p></div></details>
+        <details class="faq-item"><summary>Is FORGE therapy?</summary>
+          <div class="faq-a"><p>No. FORGE is a self-reflection tool. It is not therapy, medical advice or a crisis service. Reflections are written by AI and can be wrong. Use your own judgement.</p></div></details>
+      </div>
+
+      <div class="cols cols--2 mt-l">
+        <div id="terms">
+          <h2 class="h3">Subscription terms</h2>
+          <dl class="facts mt-s">
+            <div><dt>Download</dt><dd>Free</dd></div>
+            <div><dt>First reflection</dt><dd>Free</dd></div>
+            <div><dt>Free trial</dt><dd>7 days, for eligible new subscribers</dd></div>
+            <div><dt>Subscription</dt><dd><span data-fact="forgeApp.subscription">£7.99 a month</span>. Renews automatically unless cancelled at least 24 hours before the trial or renewal ends.</dd></div>
+            <div><dt>Billing</dt><dd>Through your Apple account. Manage it in your iPhone Settings.</dd></div>
+            <div><dt>Device</dt><dd>iPhone, <span data-fact="forgeApp.requires">iOS 15.1 or later</span></dd></div>
+            <div><dt>Age</dt><dd>18 and over</dd></div>
+          </dl>
+          <p class="small mt-s">Full details in the <a href="/terms.html">terms of use</a>.</p>
+        </div>
+        <div id="privacy-summary">
+          <h2 class="h3">Your privacy, in short</h2>
+          <ul class="lines lines--tight mt-s">
+            <li>Your journal is yours. It is never sold and never shared with advertisers.</li>
+            <li>What you write is stored in your FORGE account and sent to our AI provider so FORGE can write your reflections. The provider does not train its models on it.</li>
+            <li>Health information in what you write is only processed with your explicit consent.</li>
+            <li>You can delete any entry or your whole account in the app at any time.</li>
+          </ul>
+          <p class="small mt-s">Read the full <a href="/privacy.html">privacy policy</a>.</p>
+          <h2 class="h3 mt-m" id="support">Support</h2>
+          <p class="body mt-s">Need a hand? Email <a href="mailto:admin@builtnotborn.uk" data-link="site.email">admin@builtnotborn.uk</a> with your iPhone model and what happened.</p>
         </div>
       </div>
 
-      <button class="replay" type="button">Replay</button>
+      <div class="notice mt-l">
+        <h2 class="h3">What FORGE is not</h2>
+        <p>FORGE is a self-reflection tool. It is not a replacement for professional care or emergency support.</p>
+        <p>If you are struggling, speak to your GP or a qualified professional. In the UK, call 999 if you are in immediate danger. For emotional support, call Samaritans on 116 123.</p>
+      </div>
     </div>
   </section>
 
-<div id="content">
-
-  <!-- THE GAP -->
-  <section class="section reveal prose-center" id="problem">
-    <p class="eyebrow">The Gap</p>
-    <h2>Writing it down is <em>only half the job.</em></h2>
-    <p class="lead">A journal holds what happened. It can't tell you you've written the same thing four times this month.</p>
-    <p class="lead">It doesn't remember the argument before this one. It doesn't notice your worst days keep following your shortest nights. It doesn't point out the win you've stopped giving yourself credit for.</p>
-    <p class="lead">The page fills up. The pattern stays hidden.</p>
-    <p class="pull">FORGE closes that gap.</p>
-    <p class="lead">You check in. It answers in your own words, keeps the record as it grows, then surfaces what keeps repeating.</p>
-    <p class="lead">Not advice from a stranger. Feedback built from your life.</p>
-  </section>
-
-  <!-- THE PIPELINE -->
-  <section class="section tight reveal center" id="pipeline">
-    <p class="eyebrow">One System</p>
-    <h2>Write. Reflect. <em>Rebuild.</em></h2>
-    <p class="lead">Whether you type into the app or write by hand in the FORGE Journal, you enter the same reflection system.</p>
-    <div class="pipeline-rail" aria-hidden="true">
-      <span class="pr-step" data-stage="write">Write</span>
-      <span class="pr-arrow">→</span>
-      <span class="pr-step" data-stage="reflect">Reflect</span>
-      <span class="pr-arrow">→</span>
-      <span class="pr-step" data-stage="rebuild">Rebuild</span>
-    </div>
-    <div class="stat-grid slim" aria-label="FORGE in numbers">
-      <div class="stat"><span class="num">2 min</span><span class="lbl">a day</span></div>
-      <div class="stat"><span class="num">Built</span><span class="lbl">over time</span></div>
-    </div>
-  </section>
-
-  <!-- STAGE: WRITE -->
-  <section class="section reveal pipeline-stage" data-stage="write" id="write">
-    <div class="split">
-      <div>
-        <p class="eyebrow">Stage One · The Check-In</p>
-        <h2>Six steps.<br><em>Two minutes.</em></h2>
-        <p class="lead">A guided daily check-in. It takes less time than making coffee. It's the raw material everything else is forged from.</p>
-        <div class="feature-list">
-          <div class="item"><span class="ico">i</span><div><h3>Name what you're carrying</h3><p>FORGE walks you through it so you're not staring at a blank box. Name it before it decides the day for you.</p></div></div>
-          <div class="item"><span class="ico">ii</span><div><h3>Type it, or scan it</h3><p>Type straight into the app, or scan the handwritten page if you keep the FORGE Journal. Both land in the same place. Neither is required for the other.</p></div></div>
-          <div class="item"><span class="ico">iii</span><div><h3>Private by design</h3><p>No feed. No followers. No performance. Just you and the work, locked to your account.</p></div></div>
+  <!-- FINAL CALL TO ACTION -->
+  <section class="band band--void" id="download">
+    <div class="wrap center">
+      <header class="chapter-head center reveal">
+        <p class="label">FORGE for iPhone</p>
+        <h2 class="h2">Start with one honest check-in.</h2>
+        <p class="lead" data-fact="forgeApp.termsShort">First reflection free. 7-day free trial for eligible new subscribers, then £7.99 a month.</p>
+      </header>
+      <div class="download">
+        <div class="download-main">
+          <a class="store-badge store-badge--lg" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="download"><img src="/assets/img/badges/app-store-badge-black.svg" width="168" height="56" alt="Download FORGE on the App Store" loading="lazy" /></a>
+        </div>
+        <div class="qr">
+          <img src="/assets/img/qr/forge-app-qr-brand.svg" width="100" height="100" alt="QR code for FORGE on the App Store" loading="lazy" />
+          <p>Scan with your iPhone to download FORGE.</p>
         </div>
       </div>
-      <div class="phone-wrap">
-        <div class="phone tilt" data-tilt-max="9"><div class="screen">
-          <span class="s-brand">FORGE</span>
-          <span class="s-day">Day 14<small>The day is yours to forge</small></span>
-          <span class="s-quote">"Discipline is choosing what you want most over what you want now."</span>
-          <span class="s-btn">BEGIN TODAY'S CHECK-IN</span>
-        </div></div>
-      </div>
     </div>
   </section>
 
-  <!-- STAGE: REFLECT — headline differentiator #1 -->
-  <section class="section reveal pipeline-stage center" data-stage="reflect" id="reflect">
-    <p class="eyebrow">Stage Two · AI Reflection &amp; Insight</p>
-    <h2 style="margin-left:auto;margin-right:auto">Feedback built<br>from <em>your life.</em><br>Not a template.</h2>
-    <p class="lead" style="margin:0 auto">FORGE reads the check-in you actually wrote, then answers it in the context of what you've logged before. You can reply. Your reply is saved against that day.</p>
-    <div class="quote-card">
-      <p class="tag">FORGE Reflection · Day 14</p>
-      <p class="q" id="ai-quote">"Third time this week you've written 'tired' and skipped the gym after a late finish. The problem isn't the gym. It's what happens at 9pm. Fix the evening and the morning fixes itself."</p>
-      <p class="author">Generated from your own check-in</p>
-    </div>
-    <p class="lead" style="margin:2.5rem auto 0">That's the daily reflection. FORGE Insight goes wider, reading back across your record to surface what's easier to see over time than inside a single day. The stress that always spikes on the same day. The habit quietly slipping. The win you keep underrating. The longer you use it, the sharper it gets.</p>
-  </section>
+</main>
 
-  <!-- INTERACTIVE DEMO -->
-  <section class="section tight reveal center" id="demo">
-    <p class="eyebrow">Watch It Work</p>
-    <h2>Your words go in.<br><em>Your coach</em> comes back.</h2>
-    <div class="demo-stage">
-      <div class="paper" id="demo-paper">
-        <p class="p-head">Daily Check-In</p>
-        <p class="ink" id="demo-ink" aria-label="Check-in entry: Slept badly again. Skipped the gym. Big pitch tomorrow and I can't switch off at night."></p>
-        <div class="scanline"></div>
+<!-- footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-mark" aria-hidden="true">Built Not Born</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand" aria-label="Built Not Born, home"><span class="spark" aria-hidden="true"></span><span class="brand-text">Built Not Born</span></a>
+        <p>Tools for self-reflection, mental wellbeing and personal growth.</p>
+        <p><a href="mailto:admin@builtnotborn.uk" data-link="site.email">admin@builtnotborn.uk</a></p>
       </div>
-      <div class="demo-arrow" aria-hidden="true">
-        <span class="a-line"></span>
-        <span class="a-lbl" id="demo-stage-lbl">Scan</span>
-        <span class="a-line"></span>
-      </div>
-      <div class="appcard">
-        <p class="a-head">FORGE Reflection</p>
-        <p class="a-body"><span id="demo-out"></span><span class="caret" id="demo-caret" style="visibility:hidden"></span></p>
-        <p class="a-foot">Written from your own words</p>
-      </div>
+      <nav aria-label="Products">
+        <p class="footer-head">Products</p>
+        <ul>
+          <li><a href="/app.html">FORGE App</a></li>
+          <li><a href="/journal.html">FORGE Journal</a></li>
+          <li><a href="/business.html">For Business</a></li>
+          <li><a href="/tools.html">Tools</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="footer-head">Company</p>
+        <ul>
+          <li><a href="/science.html">Our Science</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/community.html">Community</a></li>
+          <li><a href="/about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <p class="footer-head">Help</p>
+        <ul>
+          <li><a href="/app.html#support">Support</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="https://www.instagram.com/forge.builtnotborn" data-link="site.instagram" rel="noopener">Instagram</a></li>
+        </ul>
+      </nav>
     </div>
-    <button class="demo-replay" id="demo-replay" type="button">Run it again</button>
-    <p class="demo-note">Shown here from a scanned FORGE Journal page. An entry typed straight into the app lands in exactly the same place.</p>
-  </section>
-
-  <!-- STAGE: REBUILD — breathwork (differentiator #2) -->
-  <section class="section reveal pipeline-stage" data-stage="rebuild" id="breathwork">
-    <div class="split">
-      <div>
-        <p class="eyebrow">Stage Three · Reset Tools</p>
-        <h2>Breathing you can <em>steer.</em></h2>
-        <p class="lead">Guided breathing built into the app rather than a link out to someone else's video. Pick the pattern for the state you're in, whether that's pre-pitch nerves, post-conflict heat or a racing head at midnight.</p>
-        <div class="feature-list">
-          <div class="item"><span class="ico">i</span><div><h3>Pick your pattern</h3><p>One for the state you're in, whether you need to settle down or wake up.</p></div></div>
-        </div>
-      </div>
-      <div class="visual-panel tilt" data-tilt-max="6">
-        <!-- TODO: replace placeholder with real breathwork screen recording/screenshot -->
-        <img src="assets/img/breathwork.svg" alt="Placeholder visual of the FORGE breathwork screen: a glowing molten orb inside concentric guide rings, labelled box breathing, in for four" />
-      </div>
+    <div class="footer-legal">
+      <p>FORGE is a self-reflection tool. It is not therapy, medical advice or an emergency service. In the UK, call 999 in an emergency or Samaritans on 116 123.</p>
+      <p>Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Amazon is a trademark of Amazon.com, Inc. or its affiliates.</p>
+      <p>© 2026 Built Not Born. Created by Joe Hilton.</p>
     </div>
-  </section>
-
-  <!-- BREATHING EXERCISE -->
-  <section class="section tight reveal breath" id="breath">
-    <p class="eyebrow">Try It Right Here</p>
-    <h2 style="margin-left:auto;margin-right:auto">One breath cycle.<br><em>On the house.</em></h2>
-    <p class="lead" style="margin:0 auto">This is box breathing, one of the patterns inside FORGE. Press begin, follow the metal.</p>
-    <div class="b-stage">
-      <div class="b-circle">
-        <span class="b-ring"></span><span class="b-ring r2"></span><span class="b-ring r3"></span>
-        <div class="b-core" id="b-core"></div>
-        <span class="b-phase" id="b-phase">Ready</span>
-        <span class="b-count" id="b-count"></span>
-      </div>
-      <div class="b-controls">
-        <button class="btn-primary magnetic" id="b-start" type="button">Begin breathing</button>
-      </div>
-      <p class="b-note">More patterns inside the app, including chained sequences when one isn't enough.</p>
-    </div>
-  </section>
-
-  <!-- STAGE: REBUILD — meditation (differentiator #3) -->
-  <section class="section reveal pipeline-stage" data-stage="rebuild" id="meditation">
-    <div class="split">
-      <div class="visual-panel tilt" data-tilt-max="6">
-        <!-- TODO: replace placeholder with real meditation screen recording/screenshot -->
-        <img src="assets/img/meditation.svg" alt="Placeholder visual of a FORGE personalised meditation: a molten waveform generated from the day's mood, words and energy" />
-      </div>
-      <div>
-        <p class="eyebrow">Personalised Meditation</p>
-        <h2>Generated for the day<br><em>you actually had.</em></h2>
-        <p class="lead">No library of stock tracks recorded for no one in particular. FORGE writes tonight's meditation from your mood, your energy and your own words, then voices it and plays it. If the day was pressure, the meditation knows. If the day was a win, it knows that too. Personalised visualisation works the same way, aimed forwards.</p>
-        <div class="feature-list">
-          <div class="item"><span class="ico">i</span><div><h3>Built from the check-in</h3><p>Whatever you wrote today is the raw material. The session meets you where the day left you.</p></div></div>
-          <div class="item"><span class="ico">ii</span><div><h3>Voiced and played</h3><p>It is not a script to read. It is a session to close your eyes to. Generated, spoken, done.</p></div></div>
-        </div>
-        <p class="demo-note">FORGE is for personal reflection and wellbeing. It isn't therapy, medical advice or a crisis service. Breathwork isn't for everyone: never practise it in water, in the shower or while driving.</p>
-      </div>
-    </div>
-  </section>
-
   </div>
-
-  <!-- THE ARSENAL — supporting UX detail, below the pipeline -->
-  <section class="arsenal" id="inside-forge" aria-label="Inside FORGE">
-    <div class="ars-track" id="ars-track">
-      <div class="ars-pin">
-        <div class="ars-head">
-          <p class="eyebrow">Inside FORGE</p>
-          <h2>Everything built around <em>the check-in.</em></h2>
-          <p class="ars-sub">The daily check-in is the core of FORGE. These are the tools around it. Some are built from what you wrote that day. The rest are there when you want them.</p>
-        </div>
-        <div class="ars-row" id="ars-row">
-          <article class="tool" data-n="i"><p class="t-tag">Daily</p><h3>The Check-In</h3><p>Six steps, about two minutes. The record everything else works from.</p></article>
-          <article class="tool" data-n="ii"><p class="t-tag">AI</p><h3>Reflection and Insight</h3><p>Answers what you wrote today. Reads wider across your record as it grows.</p></article>
-          <article class="tool" data-n="iii"><p class="t-tag">Toolkit</p><h3>Reset Tools</h3><p>Breathwork, generated meditation, visualisation for the day you actually had.</p></article>
-          <article class="tool" data-n="iv"><p class="t-tag">Long game</p><h3>Progress</h3><p>Streaks, weekly averages, a calendar of every day you logged.</p></article>
-        </div>
-        <div class="ars-progress"><i id="ars-fill"></i></div>
-        <p class="ars-hint">Keep scrolling</p>
-        <p class="demo-note" style="text-align:center">There's more inside: timed writing, deeper reset sequences, a morning ritual and a library of short reads for the days a normal check-in isn't enough.</p>
-      </div>
-    </div>
-  </section>
-
-  <div style="position:relative;z-index:10;background:var(--void)">
-
-  <!-- COMPARISON -->
-  <section class="section reveal compare-wrap" id="compare">
-    <h2 style="margin-left:auto;margin-right:auto;text-align:center">Your writing goes in. <em>Coaching comes back.</em></h2>
-    <p class="lead" style="margin:0 auto;text-align:center">A blank page records the day. FORGE answers it. Each check-in becomes context for the next one, so what comes back is built from your own record.</p>
-    <p class="lead" style="margin:2rem auto 0;text-align:center">Capture is the easy half.</p>
-    <div class="cmp cmp-two" role="table" aria-label="FORGE compared with a blank page">
-      <div class="cmp-row h" role="row"><div role="columnheader"></div><div role="columnheader">A blank page</div><div class="forge-col" role="columnheader">FORGE</div></div>
-      <div class="cmp-row" role="row"><div role="cell">Records the day</div><div role="cell">Yes</div><div class="forge-col" role="cell">Yes</div></div>
-      <div class="cmp-row" role="row"><div role="cell">Answers what you wrote</div><div role="cell">No</div><div class="forge-col" role="cell">Yes</div></div>
-      <div class="cmp-row" role="row"><div role="cell">Uses earlier entries</div><div role="cell">Only if you reread them</div><div class="forge-col" role="cell">Yes</div></div>
-      <div class="cmp-row" role="row"><div role="cell">Surfaces repeats over time</div><div role="cell">You have to spot them</div><div class="forge-col" role="cell">Yes</div></div>
-      <div class="cmp-row" role="row"><div role="cell">Guided breathwork</div><div role="cell">No</div><div class="forge-col" role="cell">Yes</div></div>
-      <div class="cmp-row" role="row"><div role="cell">Generates audio from your entry</div><div role="cell">No</div><div class="forge-col" role="cell">Yes</div></div>
-    </div>
-    <p class="lead" style="margin:2rem auto 0;text-align:center">The FORGE Journal is not in this table. It is the other half of the same philosophy, doing a different job on paper.</p>
-  </section>
-
-  <!-- GALLERY -->
-  <section class="section tight reveal center" id="screens">
-    <p class="eyebrow">Inside The App</p>
-    <h2>Forged in <em>ember and gold.</em></h2>
-    <div class="gallery"
-      data-src="assets/screenshots/app/app-{n}.png"
-      data-count="4"
-      data-label="FORGE app"
-      data-alts='["The FORGE Space introduction, explaining that what you write stays private","The Reflect step of the daily check-in, with a written entry about training","The FORGE Reflection, where the AI coach responds to that entry","The Toolkit grid"]'>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section reveal faq" id="faq">
-    <h2 style="margin-left:auto;margin-right:auto;text-align:center">Asked <em>honestly.</em><br>Answered the same way.</h2>
-    <div class="qa"><button type="button" aria-expanded="false">What is the FORGE app?<span class="qi"></span></button>
-      <div class="ans"><p>An AI journal app for men built around a daily check-in. FORGE writes a reflection from your own words, then draws on your record as it grows. Guided breathwork, generated meditation and visualisation are included.</p></div></div>
-    <div class="qa"><button type="button" aria-expanded="false">When does FORGE launch?<span class="qi"></span></button>
-      <div class="ans"><p>FORGE is coming soon to iOS. Join early access on the <a href="community.html" style="color:var(--ember)">community page</a> and you'll hear the moment it lands.</p></div></div>
-    <div class="qa"><button type="button" aria-expanded="false">How long do I use FORGE?<span class="qi"></span></button>
-      <div class="ans"><p>There is no programme to finish. FORGE is built for ongoing use. Keep using it for as long as it earns its place. Only the paper journal runs to 90 days.</p></div></div>
-    <div class="qa"><button type="button" aria-expanded="false">Is FORGE free?<span class="qi"></span></button>
-      <div class="ans"><p>FORGE will be free to try when it launches on iOS. After that it is £7.99 per month for everything in the app. One tier. The physical FORGE Journal is a separate product at £14.99 on Amazon.</p></div></div>
-    <div class="qa"><button type="button" aria-expanded="false">Do I need the paper journal to use the app?<span class="qi"></span></button>
-      <div class="ans"><p>No. The app is a complete system on its own. Type your check-in directly and everything works. The FORGE Journal is its own complete product too. If you choose to use both, you can scan handwritten pages and get coached from your own handwriting. The bridge is optional. The philosophy isn't.</p></div></div>
-    <div class="qa"><button type="button" aria-expanded="false">Is my journal private?<span class="qi"></span></button>
-      <div class="ans"><p>Yes. No feed, no followers, no social layer. Your entries are locked to your account. They're never sold.</p></div></div>
-    <div class="qa"><button type="button" aria-expanded="false">Is FORGE coming to Android?<span class="qi"></span></button>
-      <div class="ans"><p>FORGE launches on iOS first. Android is planned. Join the Built Not Born list and you'll hear when it lands.</p></div></div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section reveal cta-panel" id="get-forge">
-    <div class="dl-inner">
-      <p class="eyebrow">The App</p>
-      <h2>Be first through <em>the fire.</em></h2>
-      <p class="dl-sub">FORGE is finishing final device testing before App Store review. Early access members get first word and first access the day it clears.</p>
-      <p class="dl-price"><strong>Free to try at launch.</strong> Then £7.99/month.</p>
-      <div class="dl-main">
-        <a href="community.html#waitlist" class="btn-primary magnetic" data-app-cta>Join Early Access</a>
-      </div>
-      <!-- Store badge switches to a live App Store link via site.js when APP_LIVE=true.
-           TODO: real App Store URL lives in assets/js/site.js (APP_STORE_URL). -->
-      <div>
-        <span class="store-note" data-store-slot>
-          <span class="ico">&#63743;</span>
-          <span class="st-text"><small>Pending approval on the</small><span>App Store</span></span>
-        </span>
-      </div>
-      <!-- QR slot: placeholder while APP_LIVE=false; site.js swaps in assets/img/qr-appstore.png when live.
-           Hidden under 900px, since a QR code is no use on the phone you are already holding. -->
-      <div class="qr-slot" data-qr-slot>
-        <span class="qr-ph">QR code at launch</span>
-        <img class="qr-img" data-src="assets/img/qr-appstore.png" alt="QR code linking to FORGE on the App Store" hidden />
-      </div>
-    </div>
-    <p class="alt-line" style="margin-top:2.5rem">Want the ritual of pen on paper instead? <a href="journal.html">Or explore the FORGE Journal &rarr;</a></p>
-  </section>
-
-  </div>
-
-<footer>
-  <div class="f-ghost" aria-hidden="true">Built Not Born</div>
-  <p class="f-brand">Built Not Born</p>
-  <p class="f-tag">Steel is forged with fire. So are you.</p>
-  <div class="f-links">
-    <a href="index.html">Home</a>
-    <a href="app.html">The App</a>
-    <a href="journal.html">The Journal</a>
-    <a href="tools.html">Tools</a>
-    <a href="about.html">About</a>
-    <a href="community.html">Community</a>
-    <a href="mailto:admin@builtnotborn.uk">admin@builtnotborn.uk</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-    <a href="https://www.instagram.com/forge.builtnotborn">Instagram</a>
-  </div>
-  <p class="f-copy">© 2026 Built Not Born · Created by Joe Hilton</p>
 </footer>
+<!-- /footer -->
 
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/app-hero.js" defer></script>
+<script src="/assets/js/site.js?v=20261126" defer></script>
 </body>
 </html>

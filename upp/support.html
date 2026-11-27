@@ -2,54 +2,68 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Support · Upp · Built Not Born</title>
 <meta name="description" content="Help with Upp: NFC Alarm Clock. Tag scanning, backup codes, alarms and how to get in touch." />
 <meta name="robots" content="index, follow" />
-<meta name="theme-color" content="#0A0A0B" />
 <link rel="canonical" href="https://www.builtnotborn.uk/upp/support.html" />
 <meta property="og:site_name" content="Built Not Born" />
 <meta property="og:title" content="Support · Upp · Built Not Born" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.builtnotborn.uk/upp/support.html" />
 <meta property="og:locale" content="en_GB" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/site.css" />
+<!-- head:shared -->
+<meta name="theme-color" content="#0A0A0B" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261126" />
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__bnbReady)document.documentElement.classList.add('reveal-all')},2500);</script>
+<!-- /head:shared -->
 </head>
-<body>
-
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-<canvas id="page-sparks" data-density="70000" data-always="true"></canvas>
-
-<nav class="site-nav" id="nav">
-  <a href="/index.html" class="brand"><span class="spark"></span><span class="brand-full">Built Not Born</span><span class="brand-abbr">BNB</span></a>
-  <div class="nav-right">
-    <div class="nav-links">
-      <a href="/app.html">The App</a>
-      <a href="/journal.html">The Journal</a>
-      <a href="/tools.html">Tools</a>
-      <a href="/about.html">About</a>
-      <a href="/community.html">Community</a>
+<body class="legal nav-on-light" data-cta="upp">
+<!-- nav -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="/" class="brand" aria-label="Built Not Born, home"><span class="spark" aria-hidden="true"></span><span class="brand-text">Built Not Born</span></a>
+    <ul class="nav-links">
+      <li><a href="/app.html">FORGE App</a></li>
+      <li><a href="/journal.html">FORGE Journal</a></li>
+      <li><a href="/business.html">For Business</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://apps.apple.com/app/id6833498249" data-link="upp.storeUrl" data-track="upp_app_store_click" data-track-loc="nav">Download Upp</a>
+      <button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </button>
     </div>
-    <a href="/community.html#waitlist" class="nav-cta" data-app-cta>Join Early Access</a>
-    <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
+  </nav>
+  <div id="mobile-menu" class="mobile-menu">
+    <ul class="mm-primary">
+      <li><a href="/app.html">FORGE App</a></li>
+      <li><a href="/journal.html">FORGE Journal</a></li>
+      <li><a href="/business.html">For Business</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+    </ul>
+    <ul class="mm-secondary">
+      <li><a href="/science.html">Our Science</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/community.html">Community</a></li>
+      <li><a href="/about.html#contact">Contact</a></li>
+      <li><a href="/app.html#support">Support</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/terms.html">Terms</a></li>
+    </ul>
+    <a class="store-badge" href="https://apps.apple.com/gb/app/forge-ai-journal-for-men/id6762512073" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="menu"><img src="/assets/img/badges/app-store-badge-black.svg" width="144" height="48" alt="Download FORGE on the App Store" /></a>
   </div>
-</nav>
-<div id="mobile-menu">
-  <a href="/index.html">Home</a>
-  <a href="/app.html">The App</a>
-  <a href="/journal.html">The Journal</a>
-  <a href="/tools.html">Tools</a>
-  <a href="/about.html">About</a>
-  <a href="/community.html">Community</a>
-</div>
+</header>
+<!-- /nav -->
 
-<div id="content">
+<main id="main">
 
   <header class="page-hero" id="top">
     <p class="eyebrow">Built Not Born · Upp</p>
@@ -57,16 +71,16 @@
     <p class="sub">Upp: NFC Alarm Clock</p>
   </header>
 
-  <section class="section tight prose reveal">
+  <section class="section tight prose">
     <p class="lead"><strong>Need a hand?</strong> Email <a href="mailto:admin@builtnotborn.uk?subject=Upp%20support">admin@builtnotborn.uk</a> with your iPhone model, iOS version and what happened.</p>
   </section>
 
-  <section class="section tight prose reveal">
+  <section class="section tight prose">
     <h2>How it works</h2>
     <p class="lead">Pair an NFC tag in the app, put it somewhere you have to walk to, then set your alarm. It rings until you scan the tag. Any ordinary NTAG sticker works.</p>
   </section>
 
-  <section class="section tight prose reveal">
+  <section class="section tight prose">
     <h2>Common questions</h2>
     <h3>My tag won't scan</h3>
     <p class="lead">Hold the top edge of the iPhone flat against the tag for a second or two. Thick phone cases and tags stuck on bare metal can stop the read; a metal-safe tag or a thin spacer fixes the second one.</p>
@@ -84,32 +98,59 @@
     <p class="lead">Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
   </section>
 
-  <section class="section tight prose reveal">
+  <section class="section tight prose">
     <p class="lead">Joe Hilton, trading as Built Not Born, United Kingdom · <a href="mailto:admin@builtnotborn.uk">admin@builtnotborn.uk</a> · <a href="/upp/privacy.html">Privacy</a> · <a href="/upp/support.html">Support</a></p>
   </section>
 
-</div>
+</main>
 
-
-<footer>
-  <div class="f-ghost" aria-hidden="true">Built Not Born</div>
-  <p class="f-brand">Built Not Born</p>
-  <p class="f-tag">Steel is forged with fire. So are you.</p>
-  <div class="f-links">
-    <a href="/index.html">Home</a>
-    <a href="/app.html">The App</a>
-    <a href="/journal.html">The Journal</a>
-    <a href="/tools.html">Tools</a>
-    <a href="/about.html">About</a>
-    <a href="/community.html">Community</a>
-    <a href="mailto:admin@builtnotborn.uk">admin@builtnotborn.uk</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-    <a href="https://www.instagram.com/forge.builtnotborn">Instagram</a>
+<!-- footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-mark" aria-hidden="true">Built Not Born</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand" aria-label="Built Not Born, home"><span class="spark" aria-hidden="true"></span><span class="brand-text">Built Not Born</span></a>
+        <p>Tools for self-reflection, mental wellbeing and personal growth.</p>
+        <p><a href="mailto:admin@builtnotborn.uk" data-link="site.email">admin@builtnotborn.uk</a></p>
+      </div>
+      <nav aria-label="Products">
+        <p class="footer-head">Products</p>
+        <ul>
+          <li><a href="/app.html">FORGE App</a></li>
+          <li><a href="/journal.html">FORGE Journal</a></li>
+          <li><a href="/business.html">For Business</a></li>
+          <li><a href="/tools.html">Tools</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="footer-head">Company</p>
+        <ul>
+          <li><a href="/science.html">Our Science</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/community.html">Community</a></li>
+          <li><a href="/about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <p class="footer-head">Help</p>
+        <ul>
+          <li><a href="/app.html#support">Support</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="https://www.instagram.com/forge.builtnotborn" data-link="site.instagram" rel="noopener">Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p>FORGE is a self-reflection tool. It is not therapy, medical advice or an emergency service. In the UK, call 999 in an emergency or Samaritans on 116 123.</p>
+      <p>Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Amazon is a trademark of Amazon.com, Inc. or its affiliates.</p>
+      <p>© 2026 Built Not Born. Created by Joe Hilton.</p>
+    </div>
   </div>
-  <p class="f-copy">© 2026 Built Not Born · Created by Joe Hilton</p>
 </footer>
+<!-- /footer -->
 
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=20261126" defer></script>
 </body>
 </html>
