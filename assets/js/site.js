@@ -118,7 +118,6 @@
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
-        if (t.classList.contains('chip')) t.setAttribute('aria-pressed', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
         var panel = document.getElementById(t.getAttribute('aria-controls'));
         if (panel) panel.hidden = !on;
