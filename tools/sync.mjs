@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
-const VERSION = '20261126';
+const VERSION = '20261127'; // bump whenever site.css or a script changes, so browsers fetch the new file
 const data = JSON.parse(readFileSync(join(ROOT, 'data/products.json'), 'utf8'));
 const partial = (n) => readFileSync(join(ROOT, 'partials', n), 'utf8').trim();
 const P = { head: partial('head.html'), nav: partial('nav.html'), footer: partial('footer.html') };
