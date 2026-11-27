@@ -181,13 +181,35 @@ button{font:inherit;color:inherit}
 .menu-open .nav-burger i:nth-child(3){opacity:0}
 .menu-open .nav-burger i:nth-child(4){transform:translateY(-6px) rotate(-45deg);width:22px}
 
-/* small screens: the bar shows the wordmark first, then swaps to the call to action once the hero has gone */
-@media (max-width:719px){
-  .js .nav-cta{opacity:0;visibility:hidden;position:absolute;right:calc(var(--gutter) + 3.25rem)}
-  .js .cta-live .nav-cta{opacity:1;visibility:visible}
-  .js .cta-live .brand-text{opacity:0;visibility:hidden}
-  .brand-text{transition:opacity .3s,visibility .3s}
-  html:not(.js) .brand-text{display:none}
+/* Phones and tablets: the wordmark, the call to action and the menu always share the bar.
+   The button stays in normal flow, so the three can never overlap. Desktop is untouched. */
+@media (max-width:999px){
+  .site-nav .nav-cta{min-height:2.75rem}
+}
+/* Each button carries a long and a short label. data-short on the link sets the width
+   below which the short label shows (see the CTA list in tools/sync.mjs). */
+.nav-cta .cta-short{display:none}
+@media (max-width:599px){
+  .nav-cta[data-short="600"] .cta-long{display:none}
+  .nav-cta[data-short="600"] .cta-short{display:inline}
+}
+@media (max-width:479px){
+  .site-nav{gap:.75rem}
+  .site-nav .nav-actions{gap:.25rem}
+  .site-nav .nav-cta{padding:0 .625rem;font-size:.6875rem;letter-spacing:.06em}
+  /* the menu keeps its 44px target; its icon lines up with the content edge */
+  .site-nav .nav-burger{margin-right:-.5rem}
+  .nav-cta[data-short="480"] .cta-long{display:none}
+  .nav-cta[data-short="480"] .cta-short{display:inline}
+}
+@media (max-width:389px){
+  .nav-cta[data-short="390"] .cta-long{display:none}
+  .nav-cta[data-short="390"] .cta-short{display:inline}
+}
+@media (max-width:359px){
+  .site-nav{gap:.5rem}
+  .site-nav .brand{gap:.5rem;letter-spacing:.12em}
+  .site-nav .nav-cta{padding:0 .5rem}
 }
 
 /* the drop-down: the full-width panel falls from behind the bar */
