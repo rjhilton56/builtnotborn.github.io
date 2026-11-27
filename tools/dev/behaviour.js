@@ -237,12 +237,14 @@ const WEB3 = 'https://api.web3forms.com/submit';
   {
     const { ctx, page } = await newPage();
     await page.goto(base + '/app.html', { waitUntil: 'load' });
-    await page.keyboard.press('Tab');
+    // Safari skips links on plain Tab unless a system setting is changed; Option+Tab is its key for every control
+    const TAB = engine === 'webkit' ? 'Alt+Tab' : 'Tab';
+    await page.keyboard.press(TAB);
     ok('keyboard: the first Tab lands on "Skip to content"', (await page.evaluate(() => document.activeElement.className)) === 'skip-link');
     await page.keyboard.press('Enter');
     ok('keyboard: the skip link jumps to the main content', (await page.evaluate(() => location.hash)) === '#main');
     const seen = [];
-    for (let i = 0; i < 9; i++) { await page.keyboard.press('Tab'); seen.push(await page.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return { tag: e.tagName, outline: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; })); }
+    for (let i = 0; i < 9; i++) { await page.keyboard.press(TAB); seen.push(await page.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return { tag: e.tagName, outline: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; })); }
     ok('keyboard: every focused control shows a visible focus ring', seen.every((s) => s.outline), seen.map((s) => s.tag).join(','));
     await ctx.close();
   }
