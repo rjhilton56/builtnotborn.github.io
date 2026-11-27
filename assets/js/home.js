@@ -89,28 +89,42 @@
   }
   function retrigger(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
-  /* ---------- the slam: sparks and shake on each word, once per session ---------- */
+  /* ---------- the slam: sparks and shake on each word, once per session ----------
+     The sequence itself is CSS and takes about 1.2 seconds from first paint. This only
+     decorates it. If the script arrives late, the decoration is skipped, never the content. */
   if (doc.classList.contains('intro')) {
     try { sessionStorage.setItem('bnbIntro', '1'); } catch (e) { /* private mode: the intro simply plays again */ }
+    var paint = performance.getEntriesByType('paint')[0];
+    var elapsed = performance.now() - (paint ? paint.startTime : 0);
     var introTimers = [];
+    var skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
     var endIntro = function () {
       introTimers.forEach(clearTimeout);
       doc.classList.remove('intro');
-      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, endIntro); });
+      skipEvents.forEach(function (ev) { window.removeEventListener(ev, endIntro); });
     };
-    [170, 390, 610].forEach(function (ms, i) {
-      introTimers.push(setTimeout(function () {
-        var w = markWords[i];
-        if (w && field) {
-          var r = w.getBoundingClientRect(), h = hero.getBoundingClientRect();
-          field.burst(r.left - h.left + r.width / 2, r.top - h.top + r.height / 2, 40);
-        }
-        retrigger(hero, 'shake');
-      }, ms));
-    });
-    introTimers.push(setTimeout(endIntro, 2400));
-    /* any touch, key or scroll ends the intro at once: nothing is ever blocked by it */
-    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, endIntro, { passive: true }); });
+    if (elapsed > 1300) {
+      endIntro();
+    } else {
+      [100, 230, 360].forEach(function (ms, i) {
+        if (ms < elapsed) return;
+        introTimers.push(setTimeout(function () {
+          var w = markWords[i];
+          if (w && field) {
+            var r = w.getBoundingClientRect(), h = hero.getBoundingClientRect();
+            field.burst(r.left - h.left + r.width / 2, r.top - h.top + r.height / 2, 40);
+          }
+          retrigger(hero, 'shake');
+        }, ms - elapsed));
+      });
+      /* as each piece of the hero finishes arriving, hand it back to its resting style */
+      Array.prototype.forEach.call(inner.children, function (el) {
+        el.addEventListener('animationend', function () { el.classList.add('shown'); }, { once: true });
+      });
+      introTimers.push(setTimeout(endIntro, 1500 - elapsed));
+      /* any touch, key or scroll ends the intro at once: nothing is ever blocked by it */
+      skipEvents.forEach(function (ev) { window.addEventListener(ev, endIntro, { passive: true }); });
+    }
   }
 
   /* ---------- Strike the forge: the whole hero is the anvil ---------- */

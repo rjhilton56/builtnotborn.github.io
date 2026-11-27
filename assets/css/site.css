@@ -299,22 +299,24 @@ html:not(.js) .mobile-menu{display:none}
 @keyframes strikeShake{10%,90%{transform:translate3d(-1px,1px,0)}20%,80%{transform:translate3d(2px,-1px,0)}30%,50%,70%{transform:translate3d(-3px,2px,0)}40%,60%{transform:translate3d(3px,-2px,0)}}
 
 /* The slam: BUILT, NOT, BORN strike in, forge to gold, then fall back to the ghost.
-   Pure CSS so it always completes. html.intro is set before first paint, once per session. */
+   About 1.2 seconds, three fast strikes. Pure CSS so it always completes.
+   html.intro is set before first paint, once per session. */
 @media (prefers-reduced-motion:no-preference){
-  html.intro .hero-mark span{animation:slam .42s var(--ease-strike) both,markFill 1.7s ease both}
-  html.intro .hero-mark span:nth-child(1){animation-delay:.05s,0s}
-  html.intro .hero-mark span:nth-child(2){animation-delay:.27s,0s;animation-name:slam,markFillAccent}
-  html.intro .hero-mark span:nth-child(3){animation-delay:.49s,0s}
-  html.intro .hero-inner > *,html.intro .hero-foot{animation:rise .7s var(--ease-out) both}
-  html.intro .hero-inner > :nth-child(1){animation-delay:1.05s}
-  html.intro .hero-inner > :nth-child(2){animation-delay:1.13s}
-  html.intro .hero-inner > :nth-child(3){animation-delay:1.21s}
-  html.intro .hero-inner > :nth-child(4){animation-delay:1.29s}
-  html.intro .hero-foot{animation-delay:1.37s}
+  html.intro .hero-mark span{animation:slam .34s var(--ease-strike) both,markFill 1.15s ease both}
+  html.intro .hero-mark span:nth-child(1){animation-delay:0s,0s}
+  html.intro .hero-mark span:nth-child(2){animation-delay:.13s,0s;animation-name:slam,markFillAccent}
+  html.intro .hero-mark span:nth-child(3){animation-delay:.26s,0s}
+  html.intro .hero-inner > *,html.intro .hero-foot{animation:rise .5s var(--ease-out) both}
+  html.intro .hero-inner > :nth-child(1){animation-delay:.62s}
+  html.intro .hero-inner > :nth-child(2){animation-delay:.68s}
+  html.intro .hero-inner > :nth-child(3){animation-delay:.74s}
+  html.intro .hero-inner > :nth-child(4){animation-delay:.8s}
+  html.intro .hero-foot{animation-delay:.86s}
+  html.intro .hero-inner > .shown{animation:none}
 }
 @keyframes slam{from{opacity:0;transform:translateY(-.35em) scale(1.35);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes markFill{0%,41%{color:var(--bone);text-shadow:none}46%,54%{color:var(--ember);text-shadow:0 0 60px rgba(232,163,61,.4)}80%,100%{color:transparent;text-shadow:none}}
-@keyframes markFillAccent{0%,41%{color:var(--ember);text-shadow:none}46%,54%{color:var(--ember);text-shadow:0 0 60px rgba(232,163,61,.4)}80%,100%{color:transparent;text-shadow:none}}
+@keyframes markFill{0%,48%{color:var(--bone);text-shadow:none}54%,64%{color:var(--ember);text-shadow:0 0 60px rgba(232,163,61,.4)}100%{color:transparent;text-shadow:none}}
+@keyframes markFillAccent{0%,48%{color:var(--ember);text-shadow:none}54%,64%{color:var(--ember);text-shadow:0 0 60px rgba(232,163,61,.4)}100%{color:transparent;text-shadow:none}}
 
 @media (min-width:720px){
   .hero-mark{font-size:clamp(7rem,18vw,16rem)}
@@ -327,7 +329,7 @@ html:not(.js) .mobile-menu{display:none}
     font-size:.6875rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ash);transition:opacity .6s}
   .strike-hint::before{content:"";width:34px;height:34px;border:1px solid rgba(232,163,61,.5);border-radius:50%;animation:hintPulse 2.4s ease-out infinite}
   .strike-hint.gone{opacity:0}
-  html.intro .strike-hint{animation:rise .7s var(--ease-out) 1.7s both}
+  html.intro .strike-hint{animation:rise .5s var(--ease-out) 1.2s both}
 }
 @keyframes hintPulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.35);opacity:0}}
 @media (max-height:700px) and (min-width:720px){.hero-store .store-note{display:none}}
