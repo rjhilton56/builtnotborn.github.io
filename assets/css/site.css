@@ -12,6 +12,7 @@
    04 Layout, bands    10 Product objects      16 Page components
    05 Type             11 Home hero            17 Forms
    06 Buttons, links   12 Home chapters        18 Legal pages, utilities
+                                               19 Consent banner
    ===================================================== */
 
 /* ---------- 01 Fonts (self-hosted, OFL) ---------- */
@@ -744,6 +745,23 @@ details.more > div > * + *{margin-top:.8rem}
 .only-desktop{display:none}
 @media (min-width:860px){.only-desktop{display:revert}.only-mobile{display:none}}
 
+/* ---------- 19 Consent banner (analytics) ---------- */
+/* Fixed, so showing it never moves the page. Under the header (100) and the lightbox (300). */
+.consent{position:fixed;z-index:90;left:.5rem;right:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom));
+  display:grid;gap:.75rem;padding:.875rem;background:var(--void);color:var(--bone);font-family:var(--font-body);
+  border:1px solid rgba(200,132,30,.45);border-radius:2px;box-shadow:0 12px 40px rgba(0,0,0,.45);--accent:var(--ember)}
+.consent-text,.consent-now{font-size:.875rem;line-height:1.5;color:var(--bone-dim)}
+.consent-now{color:var(--bone)}
+.consent a{color:var(--bone);text-decoration:underline;text-decoration-color:rgba(200,132,30,.6);text-underline-offset:.2em}
+.consent a:hover{color:var(--ember)}
+/* two buttons, identical in size and weight */
+.consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.consent-btn{min-height:2.75rem;padding:.5rem;font-size:.75rem;line-height:1.2;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--bone);background:transparent;border:1px solid var(--molten);border-radius:2px;cursor:pointer;transition:background-color .2s,color .2s}
+.consent-btn:hover{background:var(--molten);color:var(--void)}
+@media (min-width:400px){.consent{left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));padding:1rem}}
+@media (min-width:720px){.consent{left:1.5rem;right:auto;bottom:1.5rem;width:26rem;padding:1.25rem}}
+
 /* ---------- Reduced motion: every sequence resolves to its finished state ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -753,6 +771,6 @@ details.more > div > * + *{margin-top:.8rem}
 }
 
 @media print{
-  .site-header,.site-footer,.hero-embers,.demo-controls,.breath{display:none!important}
+  .site-header,.site-footer,.hero-embers,.demo-controls,.breath,.consent{display:none!important}
   body{background:#fff;color:#000}
 }

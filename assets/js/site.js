@@ -7,35 +7,85 @@
   'use strict';
 
   /* =====================================================
-     ANALYTICS — off until a provider is named here.
-     Cookieless providers only, so no consent banner is needed.
-       provider: ''          tracking off (events still fire locally for testing)
-       provider: 'plausible' loads Plausible for DOMAIN
-       provider: 'umami'     loads Umami using WEBSITE_ID and SRC
-     See docs/DELIVERY.md, "Measuring conversion".
+     ANALYTICS — Google Analytics 4 (gtag.js, no Tag Manager),
+     only after consent. Nothing is requested from Google until
+     the visitor presses "Accept analytics". The choice lives in
+     localStorage. "Reject", now or later through "Cookie
+     settings" in the footer, stops sending at once and deletes
+     the _ga cookies. Add ?bnb_debug=1 to a URL to see events in
+     the console and in GA DebugView.
      ===================================================== */
-  var ANALYTICS = { provider: '', domain: 'builtnotborn.uk', websiteId: '', src: '' };
+  var GA_ID = 'G-BLL6ZKLY6L';
+  var GA_OFF = 'ga-disable-' + GA_ID;
+  var CONSENT_KEY = 'bnbAnalytics'; // 'granted' or 'denied'
 
   var doc = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var optedOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   var debug = /[?&]bnb_debug=1/.test(location.search);
   var ALLOWED_PROPS = ['location', 'example', 'trigger', 'form'];
   window.bnbEvents = [];
 
-  function loadAnalytics() {
-    if (!ANALYTICS.provider || optedOut) return;
-    var s = document.createElement('script');
-    s.defer = true;
-    if (ANALYTICS.provider === 'plausible') {
-      window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
-      s.src = ANALYTICS.src || 'https://plausible.io/js/script.js';
-      s.setAttribute('data-domain', ANALYTICS.domain);
-    } else if (ANALYTICS.provider === 'umami') {
-      s.src = ANALYTICS.src;
-      s.setAttribute('data-website-id', ANALYTICS.websiteId);
-    } else { return; }
-    document.head.appendChild(s);
+  var choice = null, gaLoaded = false, gaLive = false, sent = 0;
+  try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) { /* storage blocked: the banner asks on each page */ }
+  function saveChoice(v) {
+    choice = v;
+    try { localStorage.setItem(CONSENT_KEY, v); } catch (e) { /* kept for this page only */ }
+  }
+
+  function gtag() { window.dataLayer.push(arguments); }
+
+  function startGA() {
+    window[GA_OFF] = false;
+    gaLive = true;
+    if (!gaLoaded) {
+      gaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = gtag;
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      var cfg = { allow_google_signals: false, allow_ad_personalization_signals: false };
+      if (debug) cfg.debug_mode = true;
+      gtag('config', GA_ID, cfg);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    } else {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+    flush();
+  }
+
+  function stopGA() {
+    gaLive = false;
+    window[GA_OFF] = true;
+    sent = window.bnbEvents.length; // nothing from a rejected spell is ever sent later
+    if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+    clearGaCookies();
+  }
+
+  /* GA sets its cookies on the widest domain it can, so try every level of this host */
+  function clearGaCookies() {
+    var names = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+      .filter(function (n) { return /^(_ga|_gid|_gat)/.test(n); });
+    if (!names.length) return;
+    var parts = location.hostname.split('.');
+    var domains = [''];
+    for (var i = 0; i < parts.length - 1; i++) domains.push('; domain=.' + parts.slice(i).join('.'));
+    names.forEach(function (n) {
+      domains.forEach(function (d) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+    });
+  }
+
+  /* Sends every event not yet sent, once consent is given. Events from before
+     the choice on this page (business_page_view, say) go out when it is accepted. */
+  function flush() {
+    if (!gaLive) return;
+    for (; sent < window.bnbEvents.length; sent++) {
+      var ev = window.bnbEvents[sent], params = {};
+      ALLOWED_PROPS.forEach(function (k) { if (ev.props[k]) params[k] = ev.props[k]; });
+      try { gtag('event', ev.name, params); } catch (e) { /* analytics must never break the page */ }
+    }
   }
 
   /* One function for every event. Only short, whitelisted labels are ever sent:
@@ -46,14 +96,71 @@
     clean.page = (location.pathname.replace(/^\/|\.html$/g, '') || 'home');
     window.bnbEvents.push({ name: name, props: clean });
     if (debug && window.console) console.info('[bnb event]', name, clean);
-    try {
-      if (optedOut) return;
-      if (ANALYTICS.provider === 'plausible' && window.plausible) window.plausible(name, { props: clean });
-      else if (ANALYTICS.provider === 'umami' && window.umami) window.umami.track(name, clean);
-    } catch (e) { /* analytics must never break the page */ }
+    flush();
   }
   window.BNB = { track: track, reduceMotion: reduceMotion };
-  loadAnalytics();
+
+  /* ---------- the consent banner: first visit on every page, and from "Cookie settings" ---------- */
+  var banner = null, opener = null;
+  function fitSpace() {
+    /* room below the footer so the banner never hides the end of the page */
+    document.body.style.paddingBottom = banner && !banner.hidden ? (banner.offsetHeight + 24) + 'px' : '';
+  }
+  function buildBanner() {
+    banner = document.createElement('section');
+    banner.className = 'consent';
+    banner.setAttribute('aria-label', 'Analytics cookies');
+    banner.tabIndex = -1;
+    banner.innerHTML =
+      '<p class="consent-text">We would like to use Google Analytics cookies to see which pages help. Nothing loads unless you accept. <a href="/privacy.html#cookies-and-analytics">Privacy policy</a></p>' +
+      '<p class="consent-now" hidden></p>' +
+      '<div class="consent-actions">' +
+        '<button type="button" class="consent-btn" data-consent="granted">Accept analytics</button>' +
+        '<button type="button" class="consent-btn" data-consent="denied">Reject</button>' +
+      '</div>';
+    banner.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-consent]');
+      if (!b) return;
+      saveChoice(b.getAttribute('data-consent'));
+      if (choice === 'granted') startGA(); else stopGA();
+      closeBanner();
+    });
+    /* straight after the skip link, so keyboard users meet it early */
+    var skip = document.querySelector('.skip-link');
+    if (skip) skip.parentNode.insertBefore(banner, skip.nextSibling); else document.body.insertBefore(banner, document.body.firstChild);
+  }
+  function openBanner(from) {
+    if (!banner) buildBanner();
+    var now = banner.querySelector('.consent-now');
+    now.hidden = !choice;
+    now.textContent = choice === 'granted' ? 'Analytics is currently on.' : 'Analytics is currently off.';
+    banner.hidden = false;
+    opener = from || null;
+    fitSpace();
+    window.addEventListener('resize', fitSpace);
+    /* focus the banner, not a button, so neither choice looks preselected */
+    if (from) banner.focus();
+  }
+  function closeBanner() {
+    banner.hidden = true;
+    window.removeEventListener('resize', fitSpace);
+    fitSpace();
+    /* back to "Cookie settings" if that opened it (Safari does not focus clicked buttons, so do not test for focus) */
+    if (opener) opener.focus();
+    opener = null;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cookie-settings]');
+    if (!a) return;
+    e.preventDefault();
+    openBanner(a);
+  });
+
+  if (choice === 'granted') startGA();
+  else {
+    clearGaCookies();
+    if (choice !== 'denied') openBanner();
+  }
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-track]');
