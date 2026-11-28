@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
-const VERSION = '20261126';
+const VERSION = '20261127'; // bump whenever site.css or a script changes, so browsers fetch the new file
 const data = JSON.parse(readFileSync(join(ROOT, 'data/products.json'), 'utf8'));
 const partial = (n) => readFileSync(join(ROOT, 'partials', n), 'utf8').trim();
 const P = { head: partial('head.html'), nav: partial('nav.html'), footer: partial('footer.html') };
@@ -36,11 +36,14 @@ const pages = [
 ];
 
 // ---------- nav call to action, chosen per page with <body data-cta="..."> ----------
+// Each button has a long and a short label. data-short is the screen width in px below
+// which the short label shows; the matching rules are in site.css, "07 Header and nav".
+const label = (long, short) => `<span class="cta-long">${long}</span><span class="cta-short">${short}</span>`;
 const CTA = {
-  forge: `<a class="nav-cta" href="${data.forgeApp.storeUrl}" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="nav">Download FORGE</a>`,
-  journal: `<a class="nav-cta" href="${data.forgeJournal.amazonUrl}" data-link="forgeJournal.amazonUrl" data-track="forge_journal_amazon_click" data-track-loc="nav" rel="noopener">Buy on Amazon</a>`,
-  business: `<a class="nav-cta" href="#enquire">Discuss workplace access</a>`,
-  upp: `<a class="nav-cta" href="${data.upp.storeUrl}" data-link="upp.storeUrl" data-track="upp_app_store_click" data-track-loc="nav">Download Upp</a>`,
+  forge: `<a class="nav-cta" data-short="480" href="${data.forgeApp.storeUrl}" data-link="forgeApp.storeUrl" data-track="forge_app_store_click" data-track-loc="nav">${label('Download FORGE', 'Get FORGE')}</a>`,
+  journal: `<a class="nav-cta" data-short="390" href="${data.forgeJournal.amazonUrl}" data-link="forgeJournal.amazonUrl" data-track="forge_journal_amazon_click" data-track-loc="nav" rel="noopener">${label('Buy on Amazon', 'Amazon')}</a>`,
+  business: `<a class="nav-cta" data-short="600" href="#enquire">${label('Discuss workplace access', 'Enquire')}</a>`,
+  upp: `<a class="nav-cta" data-short="480" href="${data.upp.storeUrl}" data-link="upp.storeUrl" data-track="upp_app_store_click" data-track-loc="nav">${label('Download Upp', 'Get Upp')}</a>`,
 };
 
 function navFor(page, html) {
