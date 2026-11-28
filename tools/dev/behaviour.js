@@ -138,7 +138,8 @@ const WEB3 = 'https://api.web3forms.com/submit';
     await page.waitForTimeout(700);
     const scrolled = await bar();
     ok('mobile nav: scrolled, the wordmark and "Buy on Amazon" still both show, apart', scrolled.both && scrolled.gap >= 8 && scrolled.label === 'buy on amazon' && (await page.evaluate(() => document.getElementById('site-header').classList.contains('is-scrolled'))), `gap ${scrolled.gap.toFixed(1)}px`);
-    ok('mobile: no second sticky bar', await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position) && e.offsetHeight > 0 && !e.closest('.site-header')).length === 0));
+    // the consent banner is the one deliberate exception until a choice is made; tools/dev/consent.js tests it
+    ok('mobile: no second sticky bar', await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => ['fixed', 'sticky'].includes(getComputedStyle(e).position) && e.offsetHeight > 0 && !e.closest('.site-header') && !e.closest('.consent')).length === 0));
     await ctx.close();
   }
 
