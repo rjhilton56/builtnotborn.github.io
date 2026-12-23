@@ -64,10 +64,10 @@ const ORG = {
 };
 const LD = {
   org: () => ({ '@context': 'https://schema.org', ...ORG }),
-  home: () => ({ '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: data.site.name, inLanguage: 'en-GB', publisher: { '@id': `${SITE}/#org` } }] }),
+  home: () => ({ '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: data.site.name, inLanguage: 'en-GB', publisher: { '@id': `${SITE}/#org` } }, { '@type': 'WebPage', '@id': `${SITE}/#home`, url: `${SITE}/`, name: 'FORGE AI Journal for Men on iPhone | Built Not Born', isPartOf: { '@id': `${SITE}/#site` }, about: { '@type': 'SoftwareApplication', '@id': `${SITE}/app.html#app`, name: data.forgeApp.name, url: `${SITE}/app.html` } }] }),
   forgeApp: () => ({
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${SITE}/app.html#app`,
-    name: data.forgeApp.name, operatingSystem: 'iOS', applicationCategory: 'LifestyleApplication',
+    name: data.forgeApp.name, inLanguage: 'en-GB', softwareRequirements: data.forgeApp.requires, downloadUrl: data.forgeApp.storeUrl, operatingSystem: 'iOS', applicationCategory: 'LifestyleApplication',
     description: 'A private AI journal for men. Check in each day, receive a personalised reflection written from your own words and see the patterns across your weeks.',
     url: `${SITE}/app.html`, installUrl: data.forgeApp.storeUrl, image: `${SITE}/assets/img/og/og-app.png`,
     publisher: { '@id': `${SITE}/#org` },
@@ -140,15 +140,15 @@ for (const page of pages) {
 
 // ---------- sitemap ----------
 const PRIORITY = { 'index.html': '1.0', 'app.html': '0.9', 'journal.html': '0.9', 'business.html': '0.8', 'tools.html': '0.7', 'science.html': '0.6', 'about.html': '0.5', 'community.html': '0.5' };
-const today = new Date().toISOString().slice(0, 10);
+// Omit lastmod until a reliable per-page modification date is available.
 const urls = pages
   .filter((p) => !/noindex/.test((readFileSync(join(ROOT, p), 'utf8').match(/<meta name="robots"[^>]*>/) || [''])[0]))
   .sort((a, b) => (PRIORITY[b] || '0.3') - (PRIORITY[a] || '0.3') || a.localeCompare(b))
-  .map((p) => `  <url>\n    <loc>${SITE}/${p === 'index.html' ? '' : p}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${PRIORITY[p] || '0.3'}</priority>\n  </url>`);
+  .map((p) => `  <url>\n    <loc>${SITE}/${p === 'index.html' ? '' : p}</loc>\n    <priority>${PRIORITY[p] || '0.3'}</priority>\n  </url>`);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 const smFile = join(ROOT, 'sitemap.xml');
 const smBefore = existsSync(smFile) ? readFileSync(smFile, 'utf8') : '';
-// only touch the sitemap when the list of URLs changes, so lastmod is not bumped on every run
+// only touch the sitemap when the list of URLs changes
 const locs = (s) => (s.match(/<loc>[^<]+<\/loc>/g) || []).join();
 if (locs(smBefore) !== locs(sitemap) || process.argv.includes('--touch-sitemap')) { if (!CHECK) writeFileSync(smFile, sitemap); report.push('sitemap.xml: ' + (CHECK ? 'would update' : 'updated')); }
 
