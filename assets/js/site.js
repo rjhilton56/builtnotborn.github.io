@@ -168,6 +168,23 @@
     var sec = a.closest('section[id], header[id], footer');
     track(a.getAttribute('data-track'), { location: a.getAttribute('data-track-loc') || (sec && sec.id) || 'footer' });
   });
+  // Fixed categories only. Never copy a referrer URL or query into custom events.
+  function aiSource() {
+    if (!document.referrer) return '';
+    var host;
+    try { host = new URL(document.referrer).hostname; } catch (_) { return ''; }
+    var providers = {
+      'chatgpt.com': 'chatgpt', 'chat.openai.com': 'chatgpt',
+      'perplexity.ai': 'perplexity', 'claude.ai': 'claude',
+      'gemini.google.com': 'gemini', 'copilot.microsoft.com': 'copilot'
+    };
+    return Object.keys(providers).reduce(function (label, domain) {
+      return host === domain || host.endsWith('.' + domain) ? providers[domain] : label;
+    }, '');
+  }
+  var source = aiSource();
+  if (source) track('ai_referral_' + source);
+  if (document.body.getAttribute('data-page') === 'guide') track('journal_guide_view');
   if (document.body.getAttribute('data-page') === 'business') track('business_page_view');
 
   /* ============ HEADER: scrolled state, call to action, drop-down menu ============ */

@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
-const VERSION = '20261128'; // bump whenever site.css or a script changes, so browsers fetch the new file
+const VERSION = '20261228'; // bump whenever site.css or a script changes, so browsers fetch the new file
 const data = JSON.parse(readFileSync(join(ROOT, 'data/products.json'), 'utf8'));
 const partial = (n) => readFileSync(join(ROOT, 'partials', n), 'utf8').trim();
 const P = { head: partial('head.html'), nav: partial('nav.html'), footer: partial('footer.html') };
@@ -63,6 +63,23 @@ const ORG = {
   email: data.site.email, sameAs: [data.site.instagram], founder: { '@type': 'Person', name: data.site.founder },
 };
 const LD = {
+  guide: (html, page) => {
+    const url = SITE + '/' + page;
+    const headline = html.match(/<h1[^>]*>([^<]+)</)[1];
+    const org = { '@id': SITE + '/#org', '@type': 'Organization', name: ORG.name, url: SITE + '/' };
+    return { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Article', '@id': url + '#article', headline, url, mainEntityOfPage: url,
+        description: html.match(/<meta name="description" content="([^"]+)"/)[1],
+        inLanguage: 'en-GB', author: org, publisher: org, datePublished: '2026-12-23',
+        dateModified: html.match(/<time datetime="([^"]+)"/)[1],
+        image: SITE + '/assets/img/og/og-app.png',
+        articleSection: [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(m => m[1]) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Journaling guides', item: SITE + '/#guides' },
+        { '@type': 'ListItem', position: 2, name: headline, item: url }
+      ] }
+    ] };
+  },
   org: () => ({ '@context': 'https://schema.org', ...ORG }),
   home: () => ({ '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: data.site.name, inLanguage: 'en-GB', publisher: { '@id': `${SITE}/#org` } }, { '@type': 'WebPage', '@id': `${SITE}/#home`, url: `${SITE}/`, name: 'FORGE AI Journal for Men on iPhone | Built Not Born', isPartOf: { '@id': `${SITE}/#site` }, about: { '@type': 'SoftwareApplication', '@id': `${SITE}/app.html#app`, name: data.forgeApp.name, url: `${SITE}/app.html` } }] }),
   forgeApp: () => ({
