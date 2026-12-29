@@ -29,11 +29,16 @@
     find('.step').textContent = days[day].querySelector('em').textContent;
     find('.phase').textContent = 'Day ' + (day+1) + ' / ' + days[day].dataset.resetDay;
     find('.finish').textContent = bits & (1 << day) ? 'Undo day ' + (day+1) : 'Complete day ' + (day+1);
+    find('#next-reflection').hidden = count === 0;
     find('.congrats').hidden = count !== 7;
   }
   find('.finish').onclick = () => {
     const bit = 1 << day;
     bits ^= bit;
+    if ((bits & bit) && window.BNB) {
+      window.BNB.track('reset_day_complete', { location: 'day_' + (day + 1) });
+      if (bits === 127) window.BNB.track('reset_week_complete', { location: 'reset' });
+    }
     if ((bits & bit) && bits !== 127) {
       do { day = (day+1)%7; } while (bits & (1 << day));
     }
